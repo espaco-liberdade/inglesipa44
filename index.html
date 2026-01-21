@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aula 44: Expressões Idiomáticas Essenciais para o Dia a Dia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 15px;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            line-height: 1.3;
+        }
+        
+        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
+        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
+        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
+        
+        p, li { font-size: 1rem; margin-bottom: 10px; }
+        
+        .emoji-large { font-size: 1.5rem; }
+        .emoji-small { font-size: 1.2rem; }
+
+        /* --- DESTAQUES E CAIXAS --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid transparent;
+        }
+
+        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
+        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
+        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
+        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+
+        .example-word { color: #2980b9; font-weight: 700; }
+        
+        /* --- ESTILOS DE IPA E PRONÚNCIA --- */
+        code, .ipa-symbol {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 4px;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+        
+        .character-portuguese-phonetics {
+            display: block;
+            color: #27ae60;
+            font-style: italic;
+            font-size: 0.85em;
+            margin-top: 2px;
+        }
+
+        /* --- VOCABULÁRIO: GRID DE CARDS (Substituindo Tabela) --- */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (min-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .vocab-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column; /* Conteúdo empilhado */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        
+        .vocab-item:active { transform: scale(0.98); background-color: #fdfdfd; }
+
+        .vocab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #eee;
+        }
+
+        .vocab-en {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .vocab-pt {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .vocab-example {
+            font-size: 0.95rem;
+            color: #333;
+            font-style: italic;
+            margin-bottom: 5px;
+            background-color: #f9f9f9;
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        .vocab-ipa {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            color: #e67e22;
+        }
+
+        /* --- DIÁLOGOS (CARDS) --- */
+        .dialogue-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+            border-left: 4px solid #3498db;
+        }
+
+        .dialogue-title {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+            display: block;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 5px;
+        }
+
+        .dialogue-line {
+            margin-bottom: 10px;
+        }
+
+        .speaker {
+            font-weight: 600;
+            color: #e67e22;
+            font-size: 0.9rem;
+            margin-right: 5px;
+        }
+
+        /* --- BOTÃO DE NAVEGAÇÃO --- */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #2c3e50; }
+
+        /* --- BOTÃO DE ÁUDIO GERAL --- */
+        .audio-btn-round {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+        }
+        .audio-btn-round:active { background-color: #2980b9; }
+
+        .audio-btn-inline {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            vertical-align: middle;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+
+        /* --- GABARITO E QUIZ --- */
+        details.gabarito {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        details.gabarito summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            list-style: none;
+        }
+        
+        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito[open] summary::after { content: " 👆"; }
+
+        .gabarito-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            color: #555;
+        }
+
+        .quiz-options {
+            list-style-type: lower-alpha;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão Navegação Topo -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+
+        <h1>Aula 44: Expressões Idiomáticas Essenciais para o Dia a Dia <span class="emoji-large">🗣️💡</span><br><span style="font-size: 0.8em; font-weight: normal;">(Essential Idiomatic Expressions for Everyday Life)</span></h1>
+
+        <div class="theme-intro">
+            <p>Bem-vindo(a) à Aula 44! <span class="emoji-small">✨</span></p>
+            <p><strong>Objetivo:</strong> Nesta aula, vamos mergulhar no colorido mundo das <strong>Expressões Idiomáticas (Idioms)</strong>. Aprender e usar idioms é uma ótima maneira de <strong>enriquecer sua comunicação, soar mais natural e entender melhor os falantes nativos</strong>. Muitas vezes, o significado de um idiom não pode ser deduzido literalmente pelas palavras individuais. Vamos explorar algumas das expressões mais comuns e como usá-las em diferentes contextos! <span class="emoji-small">💬🎨🌍</span></p>
+        </div>
+
+        <h2>44.1 Desvendando o Sentido Figurado: 30 Expressões Idiomáticas Essenciais</h2>
+        <p>As expressões idiomáticas são o tempero da língua! Toque no ícone 🔊 para ouvir a frase de exemplo.</p>
+        
+        <div class="vocab-grid">
+            <!-- 1 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">A piece of cake</span>
+                    <button class="audio-btn-round" onclick="playAudio('The exam was a piece of cake.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Muito fácil, "mamão com açúcar"</span>
+                <div class="vocab-example">Ex: The exam was a piece of cake.</div>
+                <span class="vocab-ipa">/ə piːs əv keɪk/</span>
+            </div>
+            <!-- 2 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Break a leg</span>
+                    <button class="audio-btn-round" onclick="playAudio('You have a performance tonight? Break a leg!')">🔊</button>
+                </div>
+                <span class="vocab-pt">Boa sorte!</span>
+                <div class="vocab-example">Ex: You have a performance tonight? Break a leg!</div>
+                <span class="vocab-ipa">/breɪk ə leɡ/</span>
+            </div>
+            <!-- 3 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Cost an arm and a leg</span>
+                    <button class="audio-btn-round" onclick="playAudio('That new phone costs an arm and a leg.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Custar os olhos da cara</span>
+                <div class="vocab-example">Ex: That new phone costs an arm and a leg.</div>
+                <span class="vocab-ipa">/kɔːsts ən ɑːrm ænd ə leɡ/</span>
+            </div>
+            <!-- 4 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Hit the books</span>
+                    <button class="audio-btn-round" onclick="playAudio('I have a big exam, so I need to hit the books.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Enfiar a cara nos livros</span>
+                <div class="vocab-example">Ex: I have a big exam, so I need to hit the books.</div>
+                <span class="vocab-ipa">/hɪt ðə bʊks/</span>
+            </div>
+            <!-- 5 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Under the weather</span>
+                    <button class="audio-btn-round" onclick="playAudio('I\'m feeling a bit under the weather today.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Sentir-se indisposto, doente</span>
+                <div class="vocab-example">Ex: I'm feeling a bit under the weather today.</div>
+                <span class="vocab-ipa">/ˈʌndər ðə ˈweðər/</span>
+            </div>
+            <!-- 6 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Once in a blue moon</span>
+                    <button class="audio-btn-round" onclick="playAudio('We only see our cousins once in a blue moon.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Muito raramente</span>
+                <div class="vocab-example">Ex: We only see our cousins once in a blue moon.</div>
+                <span class="vocab-ipa">/wʌns ɪn ə bluː muːn/</span>
+            </div>
+            <!-- 7 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Bite the bullet</span>
+                    <button class="audio-btn-round" onclick="playAudio('I had to bite the bullet and apologize.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Encarar uma situação difícil</span>
+                <div class="vocab-example">Ex: I had to bite the bullet and apologize.</div>
+                <span class="vocab-ipa">/baɪt ðə ˈbʊlɪt/</span>
+            </div>
+            <!-- 8 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Get cold feet</span>
+                    <button class="audio-btn-round" onclick="playAudio('He was going to ask her out, but he got cold feet.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Ficar com medo, "amarelar"</span>
+                <div class="vocab-example">Ex: He was going to ask her out, but he got cold feet.</div>
+                <span class="vocab-ipa">/ɡɑːt koʊld fiːt/</span>
+            </div>
+            <!-- 9 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Spill the beans</span>
+                    <button class="audio-btn-round" onclick="playAudio('Someone spilled the beans about the surprise party.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Contar um segredo</span>
+                <div class="vocab-example">Ex: Someone spilled the beans about the surprise party.</div>
+                <span class="vocab-ipa">/spɪld ðə biːnz/</span>
+            </div>
+            <!-- 10 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">A blessing in disguise</span>
+                    <button class="audio-btn-round" onclick="playAudio('Losing that job was a blessing in disguise.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Um mal que vem para o bem</span>
+                <div class="vocab-example">Ex: Losing that job was a blessing in disguise.</div>
+                <span class="vocab-ipa">/ə ˈblesɪŋ ɪn dɪsˈɡaɪz/</span>
+            </div>
+            <!-- 11 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Call it a day</span>
+                    <button class="audio-btn-round" onclick="playAudio('Let\'s call it a day and go home.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Encerrar o expediente</span>
+                <div class="vocab-example">Ex: Let's call it a day and go home.</div>
+                <span class="vocab-ipa">/kɔːl ɪt ə deɪ/</span>
+            </div>
+            <!-- 12 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Get out of hand</span>
+                    <button class="audio-btn-round" onclick="playAudio('The situation is starting to get out of hand.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Fugir do controle</span>
+                <div class="vocab-example">Ex: The situation is starting to get out of hand.</div>
+                <span class="vocab-ipa">/ɡet aʊt əv hænd/</span>
+            </div>
+            <!-- 13 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Hit the sack</span>
+                    <button class="audio-btn-round" onclick="playAudio('I\'m tired, I\'m going to hit the sack.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Ir para a cama, ir dormir</span>
+                <div class="vocab-example">Ex: I'm tired, I'm going to hit the sack.</div>
+                <span class="vocab-ipa">/hɪt ðə sæk/</span>
+            </div>
+            <!-- 14 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Miss the boat</span>
+                    <button class="audio-btn-round" onclick="playAudio('He missed the boat by not applying for that job sooner.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Perder a oportunidade</span>
+                <div class="vocab-example">Ex: He missed the boat by not applying sooner.</div>
+                <span class="vocab-ipa">/mɪst ðə boʊt/</span>
+            </div>
+            <!-- 15 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">On the ball</span>
+                    <button class="audio-btn-round" onclick="playAudio('Our new manager is really on the ball.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Alerta, eficiente</span>
+                <div class="vocab-example">Ex: Our new manager is really on the ball.</div>
+                <span class="vocab-ipa">/ɑːn ðə bɔːl/</span>
+            </div>
+            <!-- 16 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Pull someone's leg</span>
+                    <button class="audio-btn-round" onclick="playAudio('Are you just pulling my leg?')">🔊</button>
+                </div>
+                <span class="vocab-pt">Enganar de brincadeira</span>
+                <div class="vocab-example">Ex: Are you just pulling my leg?</div>
+                <span class="vocab-ipa">/ˈpʊlɪŋ maɪ leɡ/</span>
+            </div>
+            <!-- 17 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Speak of the devil</span>
+                    <button class="audio-btn-round" onclick="playAudio('Hi Tom, speak of the devil, we were just talking about you.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Falando no diabo</span>
+                <div class="vocab-example">Ex: Speak of the devil, we were just talking about you.</div>
+                <span class="vocab-ipa">/spiːk əv ðə ˈdevl/</span>
+            </div>
+            <!-- 18 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">See eye to eye</span>
+                    <button class="audio-btn-round" onclick="playAudio('My sister and I don\'t always see eye to eye.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Concordar plenamente</span>
+                <div class="vocab-example">Ex: My sister and I don't always see eye to eye.</div>
+                <span class="vocab-ipa">/siː aɪ tu aɪ/</span>
+            </div>
+            <!-- 19 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">When pigs fly</span>
+                    <button class="audio-btn-round" onclick="playAudio('He\'ll clean his room when pigs fly.')">🔊</button>
+                </div>
+                <span class="vocab-pt">No dia de São Nunca</span>
+                <div class="vocab-example">Ex: He'll clean his room when pigs fly.</div>
+                <span class="vocab-ipa">/wen pɪɡz flaɪ/</span>
+            </div>
+            <!-- 20 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">The best of both worlds</span>
+                    <button class="audio-btn-round" onclick="playAudio('Working from home gives me the best of both worlds.')">🔊</button>
+                </div>
+                <span class="vocab-pt">O melhor de dois mundos</span>
+                <div class="vocab-example">Ex: Working from home gives me the best of both worlds.</div>
+                <span class="vocab-ipa">/ðə best əv boʊθ wɜːrldz/</span>
+            </div>
+            <!-- 21 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Add insult to injury</span>
+                    <button class="audio-btn-round" onclick="playAudio('To add insult to injury, they also lost my luggage.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Piorar uma situação ruim</span>
+                <div class="vocab-example">Ex: To add insult to injury, they also lost my luggage.</div>
+                <span class="vocab-ipa">/æd ˈɪnsʌlt tu ˈɪndʒəri/</span>
+            </div>
+            <!-- 22 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Barking up the wrong tree</span>
+                    <button class="audio-btn-round" onclick="playAudio('If you think I broke it, you\'re barking up the wrong tree.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Acusar a pessoa errada</span>
+                <div class="vocab-example">Ex: You're barking up the wrong tree.</div>
+                <span class="vocab-ipa">/ˈbɑːrkɪŋ ʌp ðə rɔːŋ triː/</span>
+            </div>
+            <!-- 23 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Beat around the bush</span>
+                    <button class="audio-btn-round" onclick="playAudio('Stop beating around the bush and tell me the truth.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Fazer rodeios, enrolar</span>
+                <div class="vocab-example">Ex: Stop beating around the bush and tell me the truth.</div>
+                <span class="vocab-ipa">/biːt əˈraʊnd ðə bʊʃ/</span>
+            </div>
+            <!-- 24 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Bite off more than you can chew</span>
+                    <button class="audio-btn-round" onclick="playAudio('He bit off more than he could chew with that project.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Dar um passo maior que a perna</span>
+                <div class="vocab-example">Ex: He bit off more than he could chew.</div>
+                <span class="vocab-ipa">/baɪt ɔːf mɔːr ðæn ju kæn tʃuː/</span>
+            </div>
+            <!-- 25 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Burn the midnight oil</span>
+                    <button class="audio-btn-round" onclick="playAudio('She had to burn the midnight oil to finish her thesis.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Virar a noite trabalhando</span>
+                <div class="vocab-example">Ex: She had to burn the midnight oil.</div>
+                <span class="vocab-ipa">/bɜːrn ðə ˈmɪdnaɪt ɔɪl/</span>
+            </div>
+            <!-- 26 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Cut corners</span>
+                    <button class="audio-btn-round" onclick="playAudio('The company was accused of cutting corners on safety.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Fazer algo da forma mais fácil</span>
+                <div class="vocab-example">Ex: The company was accused of cutting corners.</div>
+                <span class="vocab-ipa">/kʌt ˈkɔːrnərz/</span>
+            </div>
+            <!-- 27 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Go the extra mile</span>
+                    <button class="audio-btn-round" onclick="playAudio('She always goes the extra mile to help clients.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Fazer um esforço adicional</span>
+                <div class="vocab-example">Ex: She always goes the extra mile.</div>
+                <span class="vocab-ipa">/ɡoʊ ði ˈekstrə maɪl/</span>
+            </div>
+            <!-- 28 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">The elephant in the room</span>
+                    <button class="audio-btn-round" onclick="playAudio('His resignation was the elephant in the room.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Um problema óbvio que todos evitam</span>
+                <div class="vocab-example">Ex: His resignation was the elephant in the room.</div>
+                <span class="vocab-ipa">/ði ˈelɪfənt ɪn ðə ruːm/</span>
+            </div>
+            <!-- 29 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Let the cat out of the bag</span>
+                    <button class="audio-btn-round" onclick="playAudio('He let the cat out of the bag about the surprise.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Deixar escapar um segredo</span>
+                <div class="vocab-example">Ex: He let the cat out of the bag about the surprise.</div>
+                <span class="vocab-ipa">/let ðə kæt aʊt əv ðə bæɡ/</span>
+            </div>
+            <!-- 30 -->
+            <div class="vocab-item">
+                <div class="vocab-header">
+                    <span class="vocab-en">Rule of thumb</span>
+                    <button class="audio-btn-round" onclick="playAudio('As a rule of thumb, save 10% of your income.')">🔊</button>
+                </div>
+                <span class="vocab-pt">Regra geral, prática comum</span>
+                <div class="vocab-example">Ex: As a rule of thumb, save 10% of your income.</div>
+                <span class="vocab-ipa">/ruːl əv θʌm/</span>
+            </div>
+        </div>
+
+        <h2>44.2 Mini-Diálogos com Expressões Idiomáticas</h2>
+        <p>Veja como as expressões idiomáticas podem ser usadas em conversas.</p>
+
+        <!-- Diálogos -->
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 1: Estudando para uma Prova</span>
+            <div class="dialogue-line">
+                <span class="speaker">Bia:</span> I'm so glad that's over. The exam was <span class="example-word">a piece of cake</span>!
+                <button class="audio-btn-inline" onclick="playAudio('I\'m so glad that\'s over. The exam was a piece of cake!')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Leo:</span> Really? I had to <span class="example-word">hit the books</span> all weekend to feel prepared.
+                <button class="audio-btn-inline" onclick="playAudio('Really? I had to hit the books all weekend to feel prepared.')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 2: Um Restaurante Caro</span>
+            <div class="dialogue-line">
+                <span class="speaker">Carla:</span> I'd love to go to that new restaurant, but I hear it <span class="example-word">costs an arm and a leg</span>.
+                <button class="audio-btn-inline" onclick="playAudio('I\'d love to go to that new restaurant, but I hear it costs an arm and a leg.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Pedro:</span> I know! We can only afford to go there <span class="example-word">once in a blue moon</span>.
+                <button class="audio-btn-inline" onclick="playAudio('I know! We can only afford to go there once in a blue moon.')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 3: Um Dia de Trabalho</span>
+            <div class="dialogue-line">
+                <span class="speaker">Manager:</span> Are you okay, John? You seem a bit quiet.
+                <button class="audio-btn-inline" onclick="playAudio('Are you okay, John? You seem a bit quiet.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">John:</span> I'm just feeling a bit <span class="example-word">under the weather</span>. I think I'll <span class="example-word">call it a day</span> soon.
+                <button class="audio-btn-inline" onclick="playAudio('I\'m just feeling a bit under the weather. I think I\'ll call it a day soon.')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 4: Antes da Apresentação</span>
+            <div class="dialogue-line">
+                <span class="speaker">Sofia:</span> I'm so nervous about my speech. I think I'm starting to <span class="example-word">get cold feet</span>.
+                <button class="audio-btn-inline" onclick="playAudio('I\'m so nervous about my speech. I think I\'m starting to get cold feet.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Ana:</span> Don't worry, you'll be amazing. Go out there and <span class="example-word">break a leg</span>!
+                <button class="audio-btn-inline" onclick="playAudio('Don\'t worry, you\'ll be amazing. Go out there and break a leg!')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 5: Planejando uma Surpresa</span>
+            <div class="dialogue-line">
+                <span class="speaker">Maria:</span> Who told him about the party? I thought it was a secret!
+                <button class="audio-btn-inline" onclick="playAudio('Who told him about the party? I thought it was a secret!')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">David:</span> I think it was Mark. He accidentally <span class="example-word">spilled the beans</span>.
+                <button class="audio-btn-inline" onclick="playAudio('I think it was Mark. He accidentally spilled the beans.')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 6: Uma Decisão Difícil</span>
+            <div class="dialogue-line">
+                <span class="speaker">Laura:</span> I need to have a serious talk with my boss, but I'm afraid.
+                <button class="audio-btn-inline" onclick="playAudio('I need to have a serious talk with my boss, but I\'m afraid.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Lucas:</span> Sometimes you just have to <span class="example-word">bite the bullet</span>. Stop <span class="example-word">beating around the bush</span> and just do it.
+                <button class="audio-btn-inline" onclick="playAudio('Sometimes you just have to bite the bullet. Stop beating around the bush and just do it.')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 7: Uma Reviravolta Inesperada</span>
+            <div class="dialogue-line">
+                <span class="speaker">Sara:</span> I was so upset when I lost my job last year.
+                <button class="audio-btn-inline" onclick="playAudio('I was so upset when I lost my job last year.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Ben:</span> But now you have your own successful business. It was really <span class="example-word">a blessing in disguise</span>, wasn't it?
+                <button class="audio-btn-inline" onclick="playAudio('But now you have your own successful business. It was really a blessing in disguise, wasn\'t it?')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 8: Problemas no Projeto</span>
+            <div class="dialogue-line">
+                <span class="speaker">Julia:</span> The launch is next week and the team isn't communicating well.
+                <button class="audio-btn-inline" onclick="playAudio('The launch is next week and the team isn\'t communicating well.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Robert:</span> I know. We need to address the <span class="example-word">elephant in the room</span> before things <span class="example-word">get out of hand</span>.
+                <button class="audio-btn-inline" onclick="playAudio('I know. We need to address the elephant in the room before things get out of hand.')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 9: Planos para o Fim de Semana</span>
+            <div class="dialogue-line">
+                <span class="speaker">Chloe:</span> What should we do this weekend?
+                <button class="audio-btn-inline" onclick="playAudio('What should we do this weekend?')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Liam:</span> I'm exhausted. Honestly, I just want to order a pizza and <span class="example-word">hit the sack</span> early.
+                <button class="audio-btn-inline" onclick="playAudio('I\'m exhausted. Honestly, I just want to order a pizza and hit the sack early.')">🔊</button>
+            </div>
+        </div>
+
+        <div class="dialogue-card">
+            <span class="dialogue-title">Diálogo 10: Oportunidade de Investimento</span>
+            <div class="dialogue-line">
+                <span class="speaker">Manager:</span> The deadline to invest in this new technology is today.
+                <button class="audio-btn-inline" onclick="playAudio('The deadline to invest in this new technology is today.')">🔊</button>
+            </div>
+            <div class="dialogue-line">
+                <span class="speaker">Employee:</span> I'm still not sure. I don't want to <span class="example-word">miss the boat</span>, but it seems risky.
+                <button class="audio-btn-inline" onclick="playAudio('I\'m still not sure. I don\'t want to miss the boat, but it seems risky.')">🔊</button>
+            </div>
+        </div>
+
+        <section id="tarefa-extra" class="extra-task">
+            <h3>Tarefa Extra ✍️</h3>
+            <h4>Translate and Interpret the Text</h4>
+            <p>Read the dialogue below where two colleagues are discussing a challenging project. Pay close attention to the idioms used. Then, try to translate it into Portuguese.</p>
+            <p>
+                <strong>Liam:</strong> I'm so stressed. I have to finish this presentation by tomorrow morning. I guess I'll have to <span class="example-word">burn the midnight oil</span> again tonight.
+                <br>
+                <strong>Chloe:</strong> I know the feeling. Just be careful not to <span class="example-word">cut corners</span> just to finish it quickly. The boss is really <span class="example-word">on the ball</span> and will notice any mistakes.
+                <br><br>
+                <strong>Liam:</strong> You're right. I feel like I <span class="example-word">bit off more than I could chew</span> with this task. It's much harder than I expected.
+                <br>
+                <strong>Chloe:</strong> Well, don't <span class="example-word">get cold feet</span> now. I can help you if you want. We can <span class="example-word">hit the books</span> together for an hour after work.
+                <br><br>
+                <strong>Liam:</strong> Really? That would be great! I was afraid to ask.
+                <br>
+                <strong>Chloe:</strong> No problem. We don't always <span class="example-word">see eye to eye</span> on everything, but we're a team. Getting this done properly will be <span class="example-word">the best of both worlds</span> for us and the company.
+                <br><br>
+                <strong>Liam:</strong> I owe you one. I was really feeling <span class="example-word">under the weather</span> about this whole situation.
+                <br>
+                <strong>Chloe:</strong> Don't worry about it. For you, helping is <span class="example-word">a piece of cake</span>. Now, let's stop <span class="example-word">beating around the bush</span> and start planning.
+                <br><br>
+                <strong>Liam:</strong> Okay, you're right. I was afraid of addressing the main problem, which has been the <span class="example-word">elephant in the room</span> for weeks.
+                <br>
+                <strong>Chloe:</strong> Exactly. We need to face it head-on. But we'll finish this project, and then we won't see another one like it for a long time, maybe <span class="example-word">once in a blue moon</span>.
+                <br><br>
+                <strong>Liam:</strong> I hope so. The budget for this was huge. I heard it <span class="example-word">cost an arm and a leg</span>.
+                <br>
+                <strong>Chloe:</strong> It did. So let's do a great job. For your presentation tomorrow, <span class="example-word">break a leg</span>!
+            </p>
+            <hr>
+            <h4>Quiz</h4>
+            <p>What is Chloe's attitude towards helping Liam?</p>
+            <ol class="quiz-options">
+                <li>She is reluctant and thinks he is asking for too much.</li>
+                <li>She thinks it's a very difficult task but is willing to try.</li>
+                <li>She is happy to help and considers it an easy task for her.</li>
+                <li>She agrees to help but warns him not to expect much.</li>
+                <li>She wants to take over the entire project from him.</li>
+            </ol>
+            <details class="gabarito">
+                <summary>Ver Resposta do Quiz</summary>
+                <div class="gabarito-content">
+                    Resposta Correta: <strong>c) She is happy to help and considers it an easy task for her.</strong>
+                </div>
+            </details>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Parabéns por concluir a Aula 44! Você explorou o fascinante mundo das expressões idiomáticas, aprendendo algumas das mais comuns e como usá-las para tornar seu inglês mais natural e expressivo. Lembre-se que os idioms são uma parte vibrante da língua e da cultura.</p>
+            <p>Esta foi a última aula do nosso Módulo 8 e do curso "INGLÊS PARA AUTODIDÁTAS COM O MÉTODO IPA"! Esperamos que você tenha aproveitado a jornada e se sinta muito mais confiante para usar o inglês em diversas situações. Continue praticando e explorando o idioma. O aprendizado é uma aventura contínua! Good luck! <span class="emoji-small">🌟📚🎉</span></p>
+        </section>
+
+        <!-- Botão Navegação Rodapé -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <script>
+        let voices = [];
+        
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        loadVoices();
+
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US'; // Define idioma base
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
+
+                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+
+                // Estratégia de seleção de voz para evitar "sotaque do sistema"
+                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
+                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
+                // 3. Tenta qualquer voz 'en-US'
+                // 4. Tenta qualquer voz que comece com 'en'
+                
+                let targetVoice = voices.find(voice => 
+                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                    // Força o idioma da voz encontrada para garantir
+                    utterance.lang = targetVoice.lang; 
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+            }
+        }
+    </script>
+</body>
+</html>
