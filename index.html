@@ -3,820 +3,2538 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aula 44: Expressões Idiomáticas Essenciais para o Dia a Dia</title>
+    <title>Aula 44: Expressões Idiomáticas Essenciais para o Dia a Dia | Método IPA</title>
+
+    <!-- Fontes do Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
     <style>
-        /* --- RESET E BASE --- */
-        * { box-sizing: border-box; }
+        /* --- VARIÁVEIS E BASE --- */
+        :root {
+            --navy: #20344b;
+            --blue: #2980b9;
+            --teal: #16a085;
+            --purple: #8e44ad;
+            --amber: #d35400;
+            --crimson: #c0392b;
+            --gold-bg: #fffbeb;
+            --gold-border: #f59e0b;
+            --ink: #243140;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --bg: #edf2f7;
+            --paper: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Travamento real de rolagem durante a escrita/desenho no celular e tablet */
+        html.drawing-locked,
+        body.drawing-locked {
+            overflow: hidden !important;
+            overscroll-behavior: none !important;
+            touch-action: none !important;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f2f5;
-            color: #333;
+            background-color: var(--bg);
+            color: var(--ink);
             -webkit-font-smoothing: antialiased;
+            padding: 20px 10px 120px 10px;
         }
 
         .container {
-            max-width: 800px;
+            position: relative;
+            max-width: 1060px;
             margin: 0 auto;
-            background: #fff;
-            padding: 20px 15px;
-            min-height: 100vh;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            background: var(--paper);
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 24px rgba(32, 52, 75, 0.09);
+            overflow: visible;
+        }
+
+        /* --- CAMADA VETORIAL DE DESENHO (CANETA / FORMAS / CARIMBOS SOBRE O LIVRO) --- */
+        #drawLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+            overflow: visible;
+            border-radius: 14px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #drawLayer.active-pen {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        #drawLayer.active-stamp {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: copy;
+        }
+
+        #drawLayer.active-eraser {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: cell;
+        }
+
+        #drawLayer.hidden-strokes {
+            opacity: 0;
+        }
+
+        .stroke-highlighter {
+            mix-blend-mode: multiply;
+        }
+
+        /* --- BANNER DO MÓDULO 8 --- */
+        .module-welcome {
+            background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+            color: #ffffff;
+            padding: 20px 24px;
+            margin-bottom: 24px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(192, 57, 43, 0.22);
+            page-break-inside: avoid;
+        }
+        .module-welcome h2 {
+            color: #ffffff;
+            margin: 0 0 6px 0;
+            border: none;
+            padding: 0;
+            font-size: 1.4rem;
+        }
+        .module-welcome p {
+            color: #fff5f5;
+            margin: 0;
+            font-size: 0.95rem;
         }
 
         /* --- TIPOGRAFIA --- */
         h1 {
-            color: #2c3e50;
+            color: var(--navy);
             text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 25px;
+            font-size: 1.85rem;
+            margin-bottom: 18px;
             padding-bottom: 15px;
-            border-bottom: 3px solid #3498db;
+            border-bottom: 3px solid var(--blue);
             line-height: 1.3;
         }
-        
-        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
-        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
-        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
-        
-        p, li { font-size: 1rem; margin-bottom: 10px; }
-        
-        .emoji-large { font-size: 1.5rem; }
-        .emoji-small { font-size: 1.2rem; }
 
-        /* --- DESTAQUES E CAIXAS --- */
-        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 8px;
-            border-left: 5px solid transparent;
-        }
-
-        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
-        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
-        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
-        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
-        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
-
-        .example-word { color: #2980b9; font-weight: 700; }
-        
-        /* --- ESTILOS DE IPA E PRONÚNCIA --- */
-        code, .ipa-symbol {
-            font-family: 'Roboto Mono', monospace;
-            background-color: #f1f1f1;
-            padding: 2px 4px;
-            border-radius: 4px;
-            color: #e74c3c;
-            font-size: 0.9em;
-        }
-        
-        .character-portuguese-phonetics {
+        .subtitle {
             display: block;
-            color: #27ae60;
-            font-style: italic;
-            font-size: 0.85em;
-            margin-top: 2px;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 6px;
         }
 
-        /* --- VOCABULÁRIO: GRID DE CARDS (Substituindo Tabela) --- */
-        .vocab-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-            margin: 20px 0;
-        }
-
-        @media (min-width: 600px) {
-            .vocab-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .vocab-item {
-            background: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 10px;
-            padding: 15px;
-            display: flex;
-            flex-direction: column; /* Conteúdo empilhado */
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-            transition: transform 0.2s;
-        }
-        
-        .vocab-item:active { transform: scale(0.98); background-color: #fdfdfd; }
-
-        .vocab-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
+        h2 {
+            color: var(--navy);
+            margin-top: 36px;
+            margin-bottom: 14px;
+            font-size: 1.45rem;
+            border-bottom: 2px solid #ebf5fb;
             padding-bottom: 8px;
-            border-bottom: 1px dashed #eee;
+            page-break-after: avoid;
         }
 
-        .vocab-en {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #2c3e50;
+        h3 {
+            color: #1f618d;
+            font-size: 1.22rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--blue);
+            padding-left: 12px;
+            page-break-after: avoid;
         }
 
-        .vocab-pt {
-            font-size: 0.9rem;
-            color: #7f8c8d;
-            font-weight: 600;
-            text-transform: uppercase;
-            margin-bottom: 5px;
-        }
-
-        .vocab-example {
-            font-size: 0.95rem;
-            color: #333;
-            font-style: italic;
-            margin-bottom: 5px;
-            background-color: #f9f9f9;
-            padding: 5px;
-            border-radius: 4px;
-        }
-
-        .vocab-ipa {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.85rem;
-            color: #e67e22;
-        }
-
-        /* --- DIÁLOGOS (CARDS) --- */
-        .dialogue-card {
-            background: white;
-            border: 1px solid #e0e0e0;
-            border-radius: 10px;
-            padding: 15px;
-            margin-bottom: 15px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-            border-left: 4px solid #3498db;
-        }
-
-        .dialogue-title {
-            font-weight: 700;
-            color: #2c3e50;
-            margin-bottom: 10px;
+        h4 {
+            color: #c0392b;
             font-size: 1.05rem;
-            display: block;
-            border-bottom: 1px dashed #eee;
-            padding-bottom: 5px;
+            margin: 16px 0 10px 0;
         }
 
-        .dialogue-line {
-            margin-bottom: 10px;
+        p, li { font-size: 0.98rem; margin-bottom: 10px; color: #374151; }
+        ul, ol { padding-left: 22px; margin-bottom: 14px; }
+
+        .emoji-large { font-size: 1.35rem; }
+        .emoji-small { font-size: 1.15rem; }
+
+        /* --- BARRAS DE AÇÃO (TOPO, FERRAMENTAS E RODAPÉ) --- */
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 45;
         }
 
-        .speaker {
-            font-weight: 600;
-            color: #e67e22;
-            font-size: 0.9rem;
-            margin-right: 5px;
-        }
-
-        /* --- BOTÃO DE NAVEGAÇÃO --- */
-        .nav-btn {
-            display: block;
-            width: 100%;
-            background-color: #34495e;
-            color: white;
-            text-align: center;
-            padding: 12px;
-            margin: 10px 0;
-            text-decoration: none;
+        .nav-btn, .pdf-btn {
+            flex: 1;
+            min-width: 220px;
+            border: none;
             border-radius: 8px;
-            font-weight: bold;
-            border: none;
+            padding: 13px 16px;
+            font-weight: 700;
+            font-size: 0.96rem;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: opacity 0.2s, transform 0.1s;
+            font-family: 'Inter', sans-serif;
+            text-decoration: none;
+            text-align: center;
         }
-        .nav-btn:hover { background-color: #2c3e50; }
+        .nav-btn:hover, .pdf-btn:hover { opacity: 0.92; }
+        .nav-btn:active, .pdf-btn:active { transform: scale(0.99); }
+        .nav-btn { background-color: var(--navy); color: #fff; }
+        .pdf-btn { background-color: var(--teal); color: #fff; }
 
-        /* --- BOTÃO DE ÁUDIO GERAL --- */
-        .audio-btn-round {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            background-color: #3498db;
-            color: white;
-            border: none;
+        .notes-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin: 16px 0 22px 0;
+            position: relative;
+            z-index: 45;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .notes-toolbar-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: auto;
+        }
+
+        .toolbar-btn {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: var(--navy);
+            border-radius: 7px;
+            padding: 7px 12px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .toolbar-btn:hover { background: #ebf5fb; border-color: var(--blue); color: var(--blue); }
+        .toolbar-btn.danger:hover { background: #fef2f2; border-color: #ef4444; color: #dc2626; }
+        .toolbar-btn.pen-cta {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border-color: #1d4ed8;
+        }
+        .toolbar-btn.pen-cta:hover { background: #1e40af; color: #fff; }
+
+        /* --- BALÃO FLUTUANTE INTELIGENTE (ACIONA CANETA + TRAVA TELA / DESTRAVA TELA) --- */
+        .pen-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 120;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 13px 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s, background 0.2s, top 0.2s, bottom 0.2s;
+            touch-action: manipulation;
+        }
+        .pen-fab:hover { transform: translateY(-2px); }
+
+        .pen-fab.is-locked-mode {
+            top: 14px;
+            bottom: auto;
+            right: 14px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.48);
+            border-color: #a7f3d0;
+            animation: gentlePulse 2.2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45); }
+            50% { box-shadow: 0 6px 28px rgba(16, 185, 129, 0.78); }
+        }
+
+        /* --- PAINEL FLUTUANTE DE FERRAMENTAS (CANETA, FORMAS E CARIMBOS) --- */
+        .pen-dock {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 110;
+            background: rgba(15, 23, 42, 0.96);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            width: min(97vw, 860px);
+            backdrop-filter: blur(10px);
+            touch-action: manipulation;
+        }
+        .pen-dock.open { display: flex; }
+
+        .pen-dock-row {
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1rem;
-            cursor: pointer;
-            flex-shrink: 0;
-            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+            flex-wrap: wrap;
+            gap: 6px;
         }
-        .audio-btn-round:active { background-color: #2980b9; }
 
-        .audio-btn-inline {
-            background: none;
-            border: none;
+        .pen-mode-banner {
+            font-size: 0.78rem;
+            color: #fde68a;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .dock-btn {
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.09);
+            color: #f8fafc;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
             cursor: pointer;
-            font-size: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .dock-btn:hover { background: rgba(255,255,255,0.2); }
+        .dock-btn.active {
+            background: #2563eb;
+            border-color: #60a5fa;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.38);
+        }
+        .dock-btn.active-hl {
+            background: #ca8a04;
+            border-color: #fde047;
+            color: #fff;
+        }
+        .dock-btn.active-shape {
+            background: #7c3aed;
+            border-color: #c4b5fd;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.35);
+        }
+        .dock-btn.active-stamp {
+            background: #0d9488;
+            border-color: #5eead4;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.35);
+        }
+        .dock-btn.active-er {
+            background: #dc2626;
+            border-color: #fca5a5;
+            color: #fff;
+        }
+        .dock-btn.exit-btn {
+            background: #10b981;
+            border-color: #6ee7b7;
+            color: #052e16;
+        }
+        .dock-btn.exit-btn:hover { background: #34d399; }
+
+        .color-swatch {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.45);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+        .color-swatch:hover { transform: scale(1.12); }
+        .color-swatch.selected {
+            border: 3px solid #fff;
+            transform: scale(1.18);
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .size-pill {
+            border: 1px solid rgba(255,255,255,0.22);
+            background: rgba(255,255,255,0.08);
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .size-pill.selected { background: #fff; color: #0f172a; }
+
+        .dock-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(255,255,255,0.2);
+            margin: 0 2px;
+        }
+
+        /* CONFIRMAÇÃO INLINE (SEM ALERT/CONFIRM) */
+        .inline-confirm {
+            display: none;
+            width: 100%;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 6px;
+            font-size: 0.88rem;
+            color: #991b1b;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .inline-confirm.show { display: flex; }
+        .confirm-yes {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.83rem;
+        }
+        .confirm-no {
+            background: #fff;
+            color: #374151;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.83rem;
+        }
+
+        .toast-banner {
+            display: none;
+            background: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            color: #0e6251;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin: 10px 0;
+            text-align: center;
+            position: relative;
+            z-index: 45;
+        }
+        .toast-banner.show { display: block; }
+
+        /* --- CAIXAS DE DESTAQUE --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .extra-task {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid transparent;
+            page-break-inside: avoid;
+        }
+
+        .theme-intro { background-color: #ebf5fb; border-left-color: var(--blue); }
+        .nota-gramatical { background-color: #fef9e7; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f8f5; border-left-color: var(--teal); }
+        .extra-task { background-color: #f5eef8; border-left-color: var(--purple); page-break-inside: auto; }
+
+        .example-word {
+            color: var(--blue);
+            font-weight: 700;
+            background: #eaf4fc;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        /* --- BARRA DE PESQUISA --- */
+        .search-box { margin: 14px 0 16px 0; }
+        .search-input {
+            width: 100%;
+            padding: 11px 15px;
+            font-size: 0.96rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { outline: none; border-color: var(--blue); }
+
+        /* --- TABELA DAS 30 EXPRESSÕES IDIOMÁTICAS --- */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 14px 0 22px 0;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+        }
+
+        table.idioms-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+        }
+
+        table.idioms-table th {
+            background-color: var(--navy);
+            color: white;
+            padding: 12px 14px;
+            font-size: 0.88rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table.idioms-table td {
+            padding: 13px 14px;
+            border-bottom: 1px solid #eef2f6;
+            vertical-align: top;
+            font-size: 0.94rem;
+        }
+
+        table.idioms-table tr:nth-child(even) { background-color: #fafcfe; }
+        table.idioms-table tr:hover { background-color: #f0f7ff; }
+
+        .num-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 800;
+            font-size: 0.74rem;
+            min-width: 26px;
+            height: 22px;
+            padding: 0 6px;
+            border-radius: 12px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .idiom-title {
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 1.02rem;
+        }
+
+        .idiom-meaning {
+            display: block;
+            font-weight: 700;
+            color: #0f766e;
+            font-size: 0.92rem;
+            margin-top: 4px;
+        }
+
+        .ipa-symbol {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #c0392b;
+            font-size: 0.84rem;
+            display: inline-block;
+            margin-top: 5px;
+        }
+
+        .character-portuguese-phonetics {
+            display: block;
+            color: #15803d;
+            font-style: italic;
+            font-weight: 600;
+            font-size: 0.84rem;
+            margin-top: 2px;
+        }
+
+        .example-en {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.96rem;
+        }
+
+        .example-pt {
+            display: block;
+            font-size: 0.86rem;
+            color: var(--muted);
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        /* --- GRID DOS 10 MINI-DIÁLOGOS --- */
+        .dialogues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .dialogue-card {
+            background: #ffffff;
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--teal);
+            border-radius: 10px;
+            padding: 15px 16px;
+            box-shadow: 0 2px 8px rgba(32, 52, 75, 0.04);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            page-break-inside: avoid;
+            transition: box-shadow 0.2s;
+        }
+        .dialogue-card:hover { box-shadow: 0 4px 14px rgba(32, 52, 75, 0.09); }
+
+        .dialogue-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            border-bottom: 1px dashed #e2e8f0;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .dialogue-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .dialogue-card .num-badge { background: var(--teal); margin-right: 0; }
+
+        .dialogue-title {
+            font-weight: 800;
+            color: var(--navy);
+            font-size: 0.98rem;
+            line-height: 1.3;
+        }
+
+        .play-pair-btn {
+            border: 1px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
+            border-radius: 7px;
+            padding: 4px 10px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .play-pair-btn:hover { background: var(--blue); color: #fff; border-color: var(--blue); }
+        .play-pair-btn.playing { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+        .dialogue-line {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 9px 11px;
+            border: 1px solid #edf2f7;
+        }
+        .dialogue-line.reply {
+            background: #f0fdf4;
+            border-color: #dcfce7;
+        }
+
+        .speaker-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+
+        .speaker {
+            font-weight: 800;
+            color: #c2410c;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .dialogue-line.reply .speaker { color: #0f766e; }
+
+        .english-text {
+            color: var(--navy);
+            font-weight: 600;
+            font-size: 0.96rem;
+            line-height: 1.45;
+        }
+
+        .portuguese-translation {
+            display: block;
+            font-size: 0.86rem;
+            color: var(--muted);
+            font-style: italic;
+            margin-top: 3px;
+        }
+
+        /* --- BOTÕES DE ÁUDIO --- */
+        .audio-btn-inline {
+            background: #eef6fc;
+            border: 1px solid #cce3f6;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
             vertical-align: middle;
             margin-left: 5px;
-            padding: 0 5px;
+            transition: transform 0.1s, background-color 0.2s;
         }
+        .audio-btn-inline:hover { background: var(--blue); color: #fff; }
+        .audio-btn-inline:active { transform: scale(0.9); }
 
-        /* --- GABARITO E QUIZ --- */
-        details.gabarito {
-            margin-top: 20px;
-            background: #f8f9fa;
-            border: 1px solid #ddd;
+        .audio-btn-pill {
+            background: #ebf5fb;
+            border: 1px solid #93c5fd;
+            color: #1d4ed8;
             border-radius: 8px;
-            padding: 10px;
-        }
-        
-        details.gabarito summary {
-            font-weight: bold;
+            padding: 7px 13px;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
-            color: #2c3e50;
-            padding: 10px;
-            list-style: none;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
         }
-        
-        details.gabarito summary::after { content: " 👇"; }
-        details.gabarito[open] summary::after { content: " 👆"; }
+        .audio-btn-pill:hover { background: var(--blue); color: #fff; }
+        .audio-btn-pill.stop { background: #dc2626; border-color: #dc2626; color: #fff; }
 
-        .gabarito-content {
-            padding: 15px;
-            border-top: 1px solid #ddd;
-            color: #555;
+        /* --- TAREFA EXTRA: DIÁLOGO LIAM & CHLOE + QUIZ INTERATIVO --- */
+        .story-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e9d5ff;
+            margin: 14px 0 20px 0;
         }
 
-        .quiz-options {
-            list-style-type: lower-alpha;
-            padding-left: 20px;
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3e8ff;
+        }
+
+        .story-turn {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 11px;
+            border-radius: 8px;
+            margin-bottom: 7px;
+            background: #fafaf9;
+            border-left: 3px solid #cbd5e1;
+        }
+        .story-turn.sp-liam { border-left-color: #2563eb; background: #f8fbff; }
+        .story-turn.sp-chloe { border-left-color: #9333ea; background: #fdfaff; }
+
+        .quiz-container {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 14px;
+            page-break-inside: avoid;
+        }
+
+        .quiz-question { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #eee; }
+        .quiz-question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            margin: 7px 0;
+            border: 2px solid #e2e8f0;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+        }
+        .quiz-btn:hover:not(:disabled) { border-color: var(--purple); background-color: #faf5ff; }
+        .quiz-btn.correct { background-color: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+        .quiz-btn.incorrect { background-color: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .quiz-feedback {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* --- BLOCO DE OBSERVAÇÕES DO ALUNO (AUTO-SAVE) --- */
+        .obs-box {
+            margin: 18px 0 28px 0;
+            background: var(--gold-bg);
+            border: 1px solid #fde68a;
+            border-left: 5px solid var(--gold-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            page-break-inside: avoid;
+        }
+
+        .obs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .obs-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .obs-save-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #0f766e;
+            background: #ccfbf1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .obs-save-badge.visible { opacity: 1; }
+
+        .obs-textarea {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            padding: 10px 12px;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1f2937;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.93rem;
+            line-height: 1.5;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .obs-textarea:focus {
+            outline: none;
+            border-color: #d97706;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+
+        .obs-textarea::placeholder { color: #9ca3af; font-style: italic; }
+
+        .obs-print-mirror {
+            display: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 9.2pt;
+            color: #1f2937;
+            background: #ffffff;
+            border: 1px dashed #d97706;
+            border-radius: 6px;
+            padding: 8px 10px;
+            line-height: 1.45;
+        }
+
+        /* --- RESPONSIVIDADE MOBILE --- */
+        @media (max-width: 720px) {
+            body { padding: 10px 6px 140px 6px; }
+            .container { padding: 16px 14px; border-radius: 10px; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.25rem; }
+            h3 { font-size: 1.1rem; }
+            .dialogues-grid { grid-template-columns: 1fr; }
+            table.idioms-table { min-width: 100%; }
+            table.idioms-table thead { display: none; }
+            table.idioms-table tr {
+                display: block;
+                border-bottom: 2px solid #e2e8f0;
+                padding: 10px 0;
+            }
+            table.idioms-table td {
+                display: block;
+                width: 100%;
+                border: none;
+                padding: 5px 10px;
+            }
+            .pen-fab { bottom: 14px; right: 14px; padding: 10px 15px; font-size: 0.85rem; }
+            .pen-dock { padding: 8px 8px; gap: 6px; }
+            .dock-btn { padding: 6px 8px; font-size: 0.74rem; }
+        }
+
+        /* --- IMPRESSÃO A4 EM PDF (COM AS OBSERVAÇÕES, FORMAS E CARIMBOS!) --- */
+        @page { size: A4 portrait; margin: 10mm; }
+        @media print {
+            html, body { overflow: visible !important; background-color: #fff; padding: 0; font-size: 9pt; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; border-radius: 0; }
+            .top-actions, .notes-toolbar, .pen-fab, .pen-dock, .audio-btn-inline, .audio-btn-pill, .play-pair-btn, .search-box, .obs-save-badge, .toast-banner {
+                display: none !important;
+            }
+            .obs-textarea { display: none !important; }
+            .obs-box.empty-note { display: none !important; }
+            .obs-box.has-note { display: block !important; background: #fffbeb !important; border: 1px solid #f59e0b !important; padding: 8px 10px; margin: 8px 0 14px 0; }
+            .obs-box.has-note .obs-print-mirror { display: block !important; }
+            .dialogues-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .dialogue-card { padding: 8px 10px; gap: 6px; }
+            .dialogue-line { padding: 5px 7px; }
+            table.idioms-table td, table.idioms-table th { padding: 6px 8px; font-size: 8.2pt; }
+            tr, .module-welcome, .theme-intro, .nota-dica, .dialogue-card, .story-turn, .quiz-container {
+                page-break-inside: avoid;
+            }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
     </style>
 </head>
 <body>
+    <!-- BALÃO FLUTUANTE INTELIGENTE: ATIVA A CANETA (TRAVANDO A TELA) / DESTRAVA A TELA -->
+    <button id="penFab" class="pen-fab" onclick="togglePenMode()" title="Ativar ou sair do modo de desenho (trava a tela para não rolar no celular/tablet)">
+        ✏️ Caneta / Formas
+    </button>
 
-    <div class="container">
-        <!-- Botão Navegação Topo -->
-        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
-
-        <h1>Aula 44: Expressões Idiomáticas Essenciais para o Dia a Dia <span class="emoji-large">🗣️💡</span><br><span style="font-size: 0.8em; font-weight: normal;">(Essential Idiomatic Expressions for Everyday Life)</span></h1>
-
-        <div class="theme-intro">
-            <p>Bem-vindo(a) à Aula 44! <span class="emoji-small">✨</span></p>
-            <p><strong>Objetivo:</strong> Nesta aula, vamos mergulhar no colorido mundo das <strong>Expressões Idiomáticas (Idioms)</strong>. Aprender e usar idioms é uma ótima maneira de <strong>enriquecer sua comunicação, soar mais natural e entender melhor os falantes nativos</strong>. Muitas vezes, o significado de um idiom não pode ser deduzido literalmente pelas palavras individuais. Vamos explorar algumas das expressões mais comuns e como usá-las em diferentes contextos! <span class="emoji-small">💬🎨🌍</span></p>
+    <!-- PAINEL FLUTUANTE COMPLETO: CANETA, MARCA-TEXTO, FORMAS GEOMÉTRICAS E CARIMBOS -->
+    <div id="penDock" class="pen-dock" role="toolbar" aria-label="Ferramentas de desenho, formas e carimbos sobre a aula">
+        <div id="penModeBanner" class="pen-mode-banner">
+            🔒 Tela TRAVADA para desenhar — Sem rolagem acidental no celular/tablet! Clique em "🔓 Destravar Tela" (ou ESC) para voltar a rolar.
         </div>
 
-        <h2>44.1 Desvendando o Sentido Figurado: 30 Expressões Idiomáticas Essenciais</h2>
-        <p>As expressões idiomáticas são o tempero da língua! Toque no ícone 🔊 para ouvir a frase de exemplo.</p>
-        
-        <div class="vocab-grid">
-            <!-- 1 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">A piece of cake</span>
-                    <button class="audio-btn-round" onclick="playAudio('The exam was a piece of cake.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Muito fácil, "mamão com açúcar"</span>
-                <div class="vocab-example">Ex: The exam was a piece of cake.</div>
-                <span class="vocab-ipa">/ə piːs əv keɪk/</span>
-            </div>
-            <!-- 2 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Break a leg</span>
-                    <button class="audio-btn-round" onclick="playAudio('You have a performance tonight? Break a leg!')">🔊</button>
-                </div>
-                <span class="vocab-pt">Boa sorte!</span>
-                <div class="vocab-example">Ex: You have a performance tonight? Break a leg!</div>
-                <span class="vocab-ipa">/breɪk ə leɡ/</span>
-            </div>
-            <!-- 3 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Cost an arm and a leg</span>
-                    <button class="audio-btn-round" onclick="playAudio('That new phone costs an arm and a leg.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Custar os olhos da cara</span>
-                <div class="vocab-example">Ex: That new phone costs an arm and a leg.</div>
-                <span class="vocab-ipa">/kɔːsts ən ɑːrm ænd ə leɡ/</span>
-            </div>
-            <!-- 4 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Hit the books</span>
-                    <button class="audio-btn-round" onclick="playAudio('I have a big exam, so I need to hit the books.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Enfiar a cara nos livros</span>
-                <div class="vocab-example">Ex: I have a big exam, so I need to hit the books.</div>
-                <span class="vocab-ipa">/hɪt ðə bʊks/</span>
-            </div>
-            <!-- 5 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Under the weather</span>
-                    <button class="audio-btn-round" onclick="playAudio('I\'m feeling a bit under the weather today.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Sentir-se indisposto, doente</span>
-                <div class="vocab-example">Ex: I'm feeling a bit under the weather today.</div>
-                <span class="vocab-ipa">/ˈʌndər ðə ˈweðər/</span>
-            </div>
-            <!-- 6 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Once in a blue moon</span>
-                    <button class="audio-btn-round" onclick="playAudio('We only see our cousins once in a blue moon.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Muito raramente</span>
-                <div class="vocab-example">Ex: We only see our cousins once in a blue moon.</div>
-                <span class="vocab-ipa">/wʌns ɪn ə bluː muːn/</span>
-            </div>
-            <!-- 7 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Bite the bullet</span>
-                    <button class="audio-btn-round" onclick="playAudio('I had to bite the bullet and apologize.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Encarar uma situação difícil</span>
-                <div class="vocab-example">Ex: I had to bite the bullet and apologize.</div>
-                <span class="vocab-ipa">/baɪt ðə ˈbʊlɪt/</span>
-            </div>
-            <!-- 8 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Get cold feet</span>
-                    <button class="audio-btn-round" onclick="playAudio('He was going to ask her out, but he got cold feet.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Ficar com medo, "amarelar"</span>
-                <div class="vocab-example">Ex: He was going to ask her out, but he got cold feet.</div>
-                <span class="vocab-ipa">/ɡɑːt koʊld fiːt/</span>
-            </div>
-            <!-- 9 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Spill the beans</span>
-                    <button class="audio-btn-round" onclick="playAudio('Someone spilled the beans about the surprise party.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Contar um segredo</span>
-                <div class="vocab-example">Ex: Someone spilled the beans about the surprise party.</div>
-                <span class="vocab-ipa">/spɪld ðə biːnz/</span>
-            </div>
-            <!-- 10 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">A blessing in disguise</span>
-                    <button class="audio-btn-round" onclick="playAudio('Losing that job was a blessing in disguise.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Um mal que vem para o bem</span>
-                <div class="vocab-example">Ex: Losing that job was a blessing in disguise.</div>
-                <span class="vocab-ipa">/ə ˈblesɪŋ ɪn dɪsˈɡaɪz/</span>
-            </div>
-            <!-- 11 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Call it a day</span>
-                    <button class="audio-btn-round" onclick="playAudio('Let\'s call it a day and go home.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Encerrar o expediente</span>
-                <div class="vocab-example">Ex: Let's call it a day and go home.</div>
-                <span class="vocab-ipa">/kɔːl ɪt ə deɪ/</span>
-            </div>
-            <!-- 12 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Get out of hand</span>
-                    <button class="audio-btn-round" onclick="playAudio('The situation is starting to get out of hand.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Fugir do controle</span>
-                <div class="vocab-example">Ex: The situation is starting to get out of hand.</div>
-                <span class="vocab-ipa">/ɡet aʊt əv hænd/</span>
-            </div>
-            <!-- 13 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Hit the sack</span>
-                    <button class="audio-btn-round" onclick="playAudio('I\'m tired, I\'m going to hit the sack.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Ir para a cama, ir dormir</span>
-                <div class="vocab-example">Ex: I'm tired, I'm going to hit the sack.</div>
-                <span class="vocab-ipa">/hɪt ðə sæk/</span>
-            </div>
-            <!-- 14 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Miss the boat</span>
-                    <button class="audio-btn-round" onclick="playAudio('He missed the boat by not applying for that job sooner.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Perder a oportunidade</span>
-                <div class="vocab-example">Ex: He missed the boat by not applying sooner.</div>
-                <span class="vocab-ipa">/mɪst ðə boʊt/</span>
-            </div>
-            <!-- 15 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">On the ball</span>
-                    <button class="audio-btn-round" onclick="playAudio('Our new manager is really on the ball.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Alerta, eficiente</span>
-                <div class="vocab-example">Ex: Our new manager is really on the ball.</div>
-                <span class="vocab-ipa">/ɑːn ðə bɔːl/</span>
-            </div>
-            <!-- 16 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Pull someone's leg</span>
-                    <button class="audio-btn-round" onclick="playAudio('Are you just pulling my leg?')">🔊</button>
-                </div>
-                <span class="vocab-pt">Enganar de brincadeira</span>
-                <div class="vocab-example">Ex: Are you just pulling my leg?</div>
-                <span class="vocab-ipa">/ˈpʊlɪŋ maɪ leɡ/</span>
-            </div>
-            <!-- 17 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Speak of the devil</span>
-                    <button class="audio-btn-round" onclick="playAudio('Hi Tom, speak of the devil, we were just talking about you.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Falando no diabo</span>
-                <div class="vocab-example">Ex: Speak of the devil, we were just talking about you.</div>
-                <span class="vocab-ipa">/spiːk əv ðə ˈdevl/</span>
-            </div>
-            <!-- 18 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">See eye to eye</span>
-                    <button class="audio-btn-round" onclick="playAudio('My sister and I don\'t always see eye to eye.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Concordar plenamente</span>
-                <div class="vocab-example">Ex: My sister and I don't always see eye to eye.</div>
-                <span class="vocab-ipa">/siː aɪ tu aɪ/</span>
-            </div>
-            <!-- 19 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">When pigs fly</span>
-                    <button class="audio-btn-round" onclick="playAudio('He\'ll clean his room when pigs fly.')">🔊</button>
-                </div>
-                <span class="vocab-pt">No dia de São Nunca</span>
-                <div class="vocab-example">Ex: He'll clean his room when pigs fly.</div>
-                <span class="vocab-ipa">/wen pɪɡz flaɪ/</span>
-            </div>
-            <!-- 20 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">The best of both worlds</span>
-                    <button class="audio-btn-round" onclick="playAudio('Working from home gives me the best of both worlds.')">🔊</button>
-                </div>
-                <span class="vocab-pt">O melhor de dois mundos</span>
-                <div class="vocab-example">Ex: Working from home gives me the best of both worlds.</div>
-                <span class="vocab-ipa">/ðə best əv boʊθ wɜːrldz/</span>
-            </div>
-            <!-- 21 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Add insult to injury</span>
-                    <button class="audio-btn-round" onclick="playAudio('To add insult to injury, they also lost my luggage.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Piorar uma situação ruim</span>
-                <div class="vocab-example">Ex: To add insult to injury, they also lost my luggage.</div>
-                <span class="vocab-ipa">/æd ˈɪnsʌlt tu ˈɪndʒəri/</span>
-            </div>
-            <!-- 22 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Barking up the wrong tree</span>
-                    <button class="audio-btn-round" onclick="playAudio('If you think I broke it, you\'re barking up the wrong tree.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Acusar a pessoa errada</span>
-                <div class="vocab-example">Ex: You're barking up the wrong tree.</div>
-                <span class="vocab-ipa">/ˈbɑːrkɪŋ ʌp ðə rɔːŋ triː/</span>
-            </div>
-            <!-- 23 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Beat around the bush</span>
-                    <button class="audio-btn-round" onclick="playAudio('Stop beating around the bush and tell me the truth.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Fazer rodeios, enrolar</span>
-                <div class="vocab-example">Ex: Stop beating around the bush and tell me the truth.</div>
-                <span class="vocab-ipa">/biːt əˈraʊnd ðə bʊʃ/</span>
-            </div>
-            <!-- 24 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Bite off more than you can chew</span>
-                    <button class="audio-btn-round" onclick="playAudio('He bit off more than he could chew with that project.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Dar um passo maior que a perna</span>
-                <div class="vocab-example">Ex: He bit off more than he could chew.</div>
-                <span class="vocab-ipa">/baɪt ɔːf mɔːr ðæn ju kæn tʃuː/</span>
-            </div>
-            <!-- 25 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Burn the midnight oil</span>
-                    <button class="audio-btn-round" onclick="playAudio('She had to burn the midnight oil to finish her thesis.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Virar a noite trabalhando</span>
-                <div class="vocab-example">Ex: She had to burn the midnight oil.</div>
-                <span class="vocab-ipa">/bɜːrn ðə ˈmɪdnaɪt ɔɪl/</span>
-            </div>
-            <!-- 26 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Cut corners</span>
-                    <button class="audio-btn-round" onclick="playAudio('The company was accused of cutting corners on safety.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Fazer algo da forma mais fácil</span>
-                <div class="vocab-example">Ex: The company was accused of cutting corners.</div>
-                <span class="vocab-ipa">/kʌt ˈkɔːrnərz/</span>
-            </div>
-            <!-- 27 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Go the extra mile</span>
-                    <button class="audio-btn-round" onclick="playAudio('She always goes the extra mile to help clients.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Fazer um esforço adicional</span>
-                <div class="vocab-example">Ex: She always goes the extra mile.</div>
-                <span class="vocab-ipa">/ɡoʊ ði ˈekstrə maɪl/</span>
-            </div>
-            <!-- 28 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">The elephant in the room</span>
-                    <button class="audio-btn-round" onclick="playAudio('His resignation was the elephant in the room.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Um problema óbvio que todos evitam</span>
-                <div class="vocab-example">Ex: His resignation was the elephant in the room.</div>
-                <span class="vocab-ipa">/ði ˈelɪfənt ɪn ðə ruːm/</span>
-            </div>
-            <!-- 29 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Let the cat out of the bag</span>
-                    <button class="audio-btn-round" onclick="playAudio('He let the cat out of the bag about the surprise.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Deixar escapar um segredo</span>
-                <div class="vocab-example">Ex: He let the cat out of the bag about the surprise.</div>
-                <span class="vocab-ipa">/let ðə kæt aʊt əv ðə bæɡ/</span>
-            </div>
-            <!-- 30 -->
-            <div class="vocab-item">
-                <div class="vocab-header">
-                    <span class="vocab-en">Rule of thumb</span>
-                    <button class="audio-btn-round" onclick="playAudio('As a rule of thumb, save 10% of your income.')">🔊</button>
-                </div>
-                <span class="vocab-pt">Regra geral, prática comum</span>
-                <div class="vocab-example">Ex: As a rule of thumb, save 10% of your income.</div>
-                <span class="vocab-ipa">/ruːl əv θʌm/</span>
-            </div>
+        <!-- LINHA 1: ESCRITA, FORMAS GEOMÉTRICAS E CARIMBOS PRONTOS -->
+        <div class="pen-dock-row">
+            <button id="tool-pen" class="dock-btn active" onclick="setDrawTool('pen')" title="Desenho livre">✏️ Caneta</button>
+            <button id="tool-highlighter" class="dock-btn" onclick="setDrawTool('highlighter')" title="Marca-texto translúcido">🖍️ Grifar</button>
+            <span class="dock-divider"></span>
+            <button id="tool-rect" class="dock-btn" onclick="setDrawTool('rect')" title="Arraste para desenhar um retângulo">▭ Retângulo</button>
+            <button id="tool-ellipse" class="dock-btn" onclick="setDrawTool('ellipse')" title="Arraste para circular uma palavra ou frase">◯ Círculo</button>
+            <button id="tool-arrow" class="dock-btn" onclick="setDrawTool('arrow')" title="Arraste para apontar com uma seta fina">↗ Seta</button>
+            <span class="dock-divider"></span>
+            <button id="tool-stamp-question" class="dock-btn" onclick="setDrawTool('stamp-question')" title="Toque no texto para carimbar uma interrogação">❓</button>
+            <button id="tool-stamp-x" class="dock-btn" onclick="setDrawTool('stamp-x')" title="Toque no texto para carimbar um X">✖️</button>
+            <button id="tool-stamp-check" class="dock-btn" onclick="setDrawTool('stamp-check')" title="Toque no texto para carimbar um visto de correto">✔️</button>
+            <span class="dock-divider"></span>
+            <button id="tool-eraser" class="dock-btn" onclick="setDrawTool('eraser')" title="Toque ou arraste sobre qualquer desenho/forma para apagar">🧹 Borracha</button>
         </div>
 
-        <h2>44.2 Mini-Diálogos com Expressões Idiomáticas</h2>
-        <p>Veja como as expressões idiomáticas podem ser usadas em conversas.</p>
+        <!-- LINHA 2: CORES, ESPESSURA E AÇÕES -->
+        <div class="pen-dock-row">
+            <button class="color-swatch selected" data-color="#e11d48" style="background:#e11d48;" onclick="setDrawColor('#e11d48', this)" title="Vermelho"></button>
+            <button class="color-swatch" data-color="#2563eb" style="background:#2563eb;" onclick="setDrawColor('#2563eb', this)" title="Azul"></button>
+            <button class="color-swatch" data-color="#16a34a" style="background:#16a34a;" onclick="setDrawColor('#16a34a', this)" title="Verde"></button>
+            <button class="color-swatch" data-color="#facc15" style="background:#facc15;" onclick="setDrawColor('#facc15', this)" title="Amarelo"></button>
+            <button class="color-swatch" data-color="#9333ea" style="background:#9333ea;" onclick="setDrawColor('#9333ea', this)" title="Roxo"></button>
+            <button class="color-swatch" data-color="#1e293b" style="background:#1e293b;" onclick="setDrawColor('#1e293b', this)" title="Preto"></button>
 
-        <!-- Diálogos -->
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 1: Estudando para uma Prova</span>
-            <div class="dialogue-line">
-                <span class="speaker">Bia:</span> I'm so glad that's over. The exam was <span class="example-word">a piece of cake</span>!
-                <button class="audio-btn-inline" onclick="playAudio('I\'m so glad that\'s over. The exam was a piece of cake!')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Leo:</span> Really? I had to <span class="example-word">hit the books</span> all weekend to feel prepared.
-                <button class="audio-btn-inline" onclick="playAudio('Really? I had to hit the books all weekend to feel prepared.')">🔊</button>
-            </div>
+            <span class="dock-divider"></span>
+
+            <button class="size-pill" data-size="2.5" onclick="setPenSize(2.5, this)">Fina</button>
+            <button class="size-pill selected" data-size="4" onclick="setPenSize(4, this)">Média</button>
+            <button class="size-pill" data-size="7" onclick="setPenSize(7, this)">Grossa</button>
+
+            <span class="dock-divider"></span>
+
+            <button class="dock-btn" onclick="undoLastStroke()" title="Desfazer último traço ou forma">↩️ Desfazer</button>
+            <button id="toggleVisBtn" class="dock-btn" onclick="toggleDrawingsVisibility()">👁️ Ocultar</button>
+            <button class="dock-btn" onclick="showClearDrawConfirm()">🗑️ Limpar</button>
+            <button class="dock-btn exit-btn" onclick="closePenDock()">🔓 Destravar Tela</button>
         </div>
 
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 2: Um Restaurante Caro</span>
-            <div class="dialogue-line">
-                <span class="speaker">Carla:</span> I'd love to go to that new restaurant, but I hear it <span class="example-word">costs an arm and a leg</span>.
-                <button class="audio-btn-inline" onclick="playAudio('I\'d love to go to that new restaurant, but I hear it costs an arm and a leg.')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Pedro:</span> I know! We can only afford to go there <span class="example-word">once in a blue moon</span>.
-                <button class="audio-btn-inline" onclick="playAudio('I know! We can only afford to go there once in a blue moon.')">🔊</button>
+        <div id="clearDrawConfirm" class="inline-confirm" style="margin-top:2px;">
+            <span><strong>Apagar todos os desenhos e formas?</strong> Suas observações escritas serão mantidas.</span>
+            <div style="display:flex; gap:8px;">
+                <button class="confirm-yes" onclick="confirmClearDrawings()">Sim, apagar desenhos</button>
+                <button class="confirm-no" onclick="hideClearDrawConfirm()">Cancelar</button>
             </div>
         </div>
-
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 3: Um Dia de Trabalho</span>
-            <div class="dialogue-line">
-                <span class="speaker">Manager:</span> Are you okay, John? You seem a bit quiet.
-                <button class="audio-btn-inline" onclick="playAudio('Are you okay, John? You seem a bit quiet.')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">John:</span> I'm just feeling a bit <span class="example-word">under the weather</span>. I think I'll <span class="example-word">call it a day</span> soon.
-                <button class="audio-btn-inline" onclick="playAudio('I\'m just feeling a bit under the weather. I think I\'ll call it a day soon.')">🔊</button>
-            </div>
-        </div>
-
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 4: Antes da Apresentação</span>
-            <div class="dialogue-line">
-                <span class="speaker">Sofia:</span> I'm so nervous about my speech. I think I'm starting to <span class="example-word">get cold feet</span>.
-                <button class="audio-btn-inline" onclick="playAudio('I\'m so nervous about my speech. I think I\'m starting to get cold feet.')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Ana:</span> Don't worry, you'll be amazing. Go out there and <span class="example-word">break a leg</span>!
-                <button class="audio-btn-inline" onclick="playAudio('Don\'t worry, you\'ll be amazing. Go out there and break a leg!')">🔊</button>
-            </div>
-        </div>
-
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 5: Planejando uma Surpresa</span>
-            <div class="dialogue-line">
-                <span class="speaker">Maria:</span> Who told him about the party? I thought it was a secret!
-                <button class="audio-btn-inline" onclick="playAudio('Who told him about the party? I thought it was a secret!')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">David:</span> I think it was Mark. He accidentally <span class="example-word">spilled the beans</span>.
-                <button class="audio-btn-inline" onclick="playAudio('I think it was Mark. He accidentally spilled the beans.')">🔊</button>
-            </div>
-        </div>
-
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 6: Uma Decisão Difícil</span>
-            <div class="dialogue-line">
-                <span class="speaker">Laura:</span> I need to have a serious talk with my boss, but I'm afraid.
-                <button class="audio-btn-inline" onclick="playAudio('I need to have a serious talk with my boss, but I\'m afraid.')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Lucas:</span> Sometimes you just have to <span class="example-word">bite the bullet</span>. Stop <span class="example-word">beating around the bush</span> and just do it.
-                <button class="audio-btn-inline" onclick="playAudio('Sometimes you just have to bite the bullet. Stop beating around the bush and just do it.')">🔊</button>
-            </div>
-        </div>
-
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 7: Uma Reviravolta Inesperada</span>
-            <div class="dialogue-line">
-                <span class="speaker">Sara:</span> I was so upset when I lost my job last year.
-                <button class="audio-btn-inline" onclick="playAudio('I was so upset when I lost my job last year.')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Ben:</span> But now you have your own successful business. It was really <span class="example-word">a blessing in disguise</span>, wasn't it?
-                <button class="audio-btn-inline" onclick="playAudio('But now you have your own successful business. It was really a blessing in disguise, wasn\'t it?')">🔊</button>
-            </div>
-        </div>
-
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 8: Problemas no Projeto</span>
-            <div class="dialogue-line">
-                <span class="speaker">Julia:</span> The launch is next week and the team isn't communicating well.
-                <button class="audio-btn-inline" onclick="playAudio('The launch is next week and the team isn\'t communicating well.')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Robert:</span> I know. We need to address the <span class="example-word">elephant in the room</span> before things <span class="example-word">get out of hand</span>.
-                <button class="audio-btn-inline" onclick="playAudio('I know. We need to address the elephant in the room before things get out of hand.')">🔊</button>
-            </div>
-        </div>
-
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 9: Planos para o Fim de Semana</span>
-            <div class="dialogue-line">
-                <span class="speaker">Chloe:</span> What should we do this weekend?
-                <button class="audio-btn-inline" onclick="playAudio('What should we do this weekend?')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Liam:</span> I'm exhausted. Honestly, I just want to order a pizza and <span class="example-word">hit the sack</span> early.
-                <button class="audio-btn-inline" onclick="playAudio('I\'m exhausted. Honestly, I just want to order a pizza and hit the sack early.')">🔊</button>
-            </div>
-        </div>
-
-        <div class="dialogue-card">
-            <span class="dialogue-title">Diálogo 10: Oportunidade de Investimento</span>
-            <div class="dialogue-line">
-                <span class="speaker">Manager:</span> The deadline to invest in this new technology is today.
-                <button class="audio-btn-inline" onclick="playAudio('The deadline to invest in this new technology is today.')">🔊</button>
-            </div>
-            <div class="dialogue-line">
-                <span class="speaker">Employee:</span> I'm still not sure. I don't want to <span class="example-word">miss the boat</span>, but it seems risky.
-                <button class="audio-btn-inline" onclick="playAudio('I\'m still not sure. I don\'t want to miss the boat, but it seems risky.')">🔊</button>
-            </div>
-        </div>
-
-        <section id="tarefa-extra" class="extra-task">
-            <h3>Tarefa Extra ✍️</h3>
-            <h4>Translate and Interpret the Text</h4>
-            <p>Read the dialogue below where two colleagues are discussing a challenging project. Pay close attention to the idioms used. Then, try to translate it into Portuguese.</p>
-            <p>
-                <strong>Liam:</strong> I'm so stressed. I have to finish this presentation by tomorrow morning. I guess I'll have to <span class="example-word">burn the midnight oil</span> again tonight.
-                <br>
-                <strong>Chloe:</strong> I know the feeling. Just be careful not to <span class="example-word">cut corners</span> just to finish it quickly. The boss is really <span class="example-word">on the ball</span> and will notice any mistakes.
-                <br><br>
-                <strong>Liam:</strong> You're right. I feel like I <span class="example-word">bit off more than I could chew</span> with this task. It's much harder than I expected.
-                <br>
-                <strong>Chloe:</strong> Well, don't <span class="example-word">get cold feet</span> now. I can help you if you want. We can <span class="example-word">hit the books</span> together for an hour after work.
-                <br><br>
-                <strong>Liam:</strong> Really? That would be great! I was afraid to ask.
-                <br>
-                <strong>Chloe:</strong> No problem. We don't always <span class="example-word">see eye to eye</span> on everything, but we're a team. Getting this done properly will be <span class="example-word">the best of both worlds</span> for us and the company.
-                <br><br>
-                <strong>Liam:</strong> I owe you one. I was really feeling <span class="example-word">under the weather</span> about this whole situation.
-                <br>
-                <strong>Chloe:</strong> Don't worry about it. For you, helping is <span class="example-word">a piece of cake</span>. Now, let's stop <span class="example-word">beating around the bush</span> and start planning.
-                <br><br>
-                <strong>Liam:</strong> Okay, you're right. I was afraid of addressing the main problem, which has been the <span class="example-word">elephant in the room</span> for weeks.
-                <br>
-                <strong>Chloe:</strong> Exactly. We need to face it head-on. But we'll finish this project, and then we won't see another one like it for a long time, maybe <span class="example-word">once in a blue moon</span>.
-                <br><br>
-                <strong>Liam:</strong> I hope so. The budget for this was huge. I heard it <span class="example-word">cost an arm and a leg</span>.
-                <br>
-                <strong>Chloe:</strong> It did. So let's do a great job. For your presentation tomorrow, <span class="example-word">break a leg</span>!
-            </p>
-            <hr>
-            <h4>Quiz</h4>
-            <p>What is Chloe's attitude towards helping Liam?</p>
-            <ol class="quiz-options">
-                <li>She is reluctant and thinks he is asking for too much.</li>
-                <li>She thinks it's a very difficult task but is willing to try.</li>
-                <li>She is happy to help and considers it an easy task for her.</li>
-                <li>She agrees to help but warns him not to expect much.</li>
-                <li>She wants to take over the entire project from him.</li>
-            </ol>
-            <details class="gabarito">
-                <summary>Ver Resposta do Quiz</summary>
-                <div class="gabarito-content">
-                    Resposta Correta: <strong>c) She is happy to help and considers it an easy task for her.</strong>
-                </div>
-            </details>
-        </section>
-
-        <section id="conclusao">
-            <h3>Conclusão 🥳</h3>
-            <p>Parabéns por concluir a Aula 44! Você explorou o fascinante mundo das expressões idiomáticas, aprendendo algumas das mais comuns e como usá-las para tornar seu inglês mais natural e expressivo. Lembre-se que os idioms são uma parte vibrante da língua e da cultura.</p>
-            <p>Esta foi a última aula do nosso Módulo 8 e do curso "INGLÊS PARA AUTODIDÁTAS COM O MÉTODO IPA"! Esperamos que você tenha aproveitado a jornada e se sinta muito mais confiante para usar o inglês em diversas situações. Continue praticando e explorando o idioma. O aprendizado é uma aventura contínua! Good luck! <span class="emoji-small">🌟📚🎉</span></p>
-        </section>
-
-        <!-- Botão Navegação Rodapé -->
-        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
     </div>
 
-    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <div class="container" id="lessonBook">
+        <!-- CAMADA SVG TRANSPARENTE PARA DESENHO, FORMAS E CARIMBOS SOBRE O LIVRO -->
+        <svg id="drawLayer" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <!-- BOTÕES SUPERIORES: MENU PRINCIPAL + PDF -->
+        <div class="top-actions">
+            <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
+            <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
+        </div>
+
+        <!-- BANNER DO MÓDULO 8 -->
+        <div class="module-welcome">
+            <h2>Módulo 8: Prática Integrada e Desafios – Rumo à Fluência! <span class="emoji-large">🚀🎯</span></h2>
+            <p>O tempero da comunicação natural! Vamos dominar as 30 expressões idiomáticas mais usadas pelos falantes nativos no trabalho, nos estudos e no dia a dia.</p>
+        </div>
+
+        <h1>
+            Aula 44: Expressões Idiomáticas Essenciais para o Dia a Dia <span class="emoji-large">🗣️💡</span>
+            <span class="subtitle">(Essential Idiomatic Expressions for Everyday Life | Método IPA)</span>
+        </h1>
+
+        <div class="theme-intro">
+            <p><strong>Bem-vindo(a) à Aula 44!</strong> <span class="emoji-small">✨</span></p>
+            <p><strong>Objetivo:</strong> Nesta aula, vamos mergulhar no colorido mundo das <strong>Expressões Idiomáticas (Idioms)</strong>. Aprender e usar idioms é uma ótima maneira de <strong>enriquecer sua comunicação, soar mais natural e entender melhor os falantes nativos</strong>. Muitas vezes, o significado de um idiom não pode ser deduzido literalmente pelas palavras individuais. Vamos explorar <strong>30 expressões essenciais</strong>, <strong>10 mini-diálogos</strong> e uma conversa completa! <span class="emoji-small">💬🎨🌍</span></p>
+            <p style="margin-bottom: 0;"><strong>✏️ Livro Interativo Completo:</strong> Toque em <strong>🔊</strong> para ouvir cada expressão isolada ou o exemplo completo, use <strong>▶ Ouvir Diálogo</strong> nos mini-diálogos, ou clique em <strong>✏️ Caneta / Formas</strong> para <strong>travar a tela</strong> e fazer suas marcações sem rolagem acidental!</p>
+        </div>
+
+        <!-- BARRA DE GERENCIAMENTO DAS OBSERVAÇÕES E CANETA -->
+        <div class="notes-toolbar">
+            <div class="notes-toolbar-status">
+                <span>📝</span>
+                <span id="notesSummary">Salvo automaticamente (0/4 observações · 0 marcações)</span>
+            </div>
+            <button class="toolbar-btn pen-cta" onclick="openPenDock('pen')">✏️ Caneta & Formas</button>
+            <button class="toolbar-btn" onclick="openPenDock('highlighter')">🖍️ Marca-texto</button>
+            <button class="toolbar-btn" onclick="exportNotesTxt()">💾 Exportar Notas (.txt)</button>
+            <button class="toolbar-btn danger" onclick="showClearConfirm()">🗑️ Limpar Tudo</button>
+
+            <div id="clearConfirmBox" class="inline-confirm">
+                <span><strong>Tem certeza?</strong> Isso apagará todas as suas observações escritas e marcações da Aula 44.</span>
+                <div style="display:flex; gap:8px;">
+                    <button class="confirm-yes" onclick="confirmClearAll()">Sim, apagar tudo</button>
+                    <button class="confirm-no" onclick="hideClearConfirm()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusToast" class="toast-banner"></div>
+
+        <!-- ==================== SEÇÃO 44.1: 30 EXPRESSÕES IDIOMÁTICAS ==================== -->
+        <section id="sec-44-1">
+            <h2>44.1 Desvendando o Sentido Figurado: 30 Expressões Idiomáticas Essenciais <span class="emoji-small">🎨🔊</span></h2>
+            <p>As expressões idiomáticas são o tempero da língua! Aqui estão todas as <strong>30 expressões comuns</strong>, com significado em português, pronúncia IPA + simplificada, frase de exemplo e áudio nativo tanto para a expressão quanto para a frase completa:</p>
+
+            <div class="search-box">
+                <input type="text" id="idiomSearch" class="search-input" placeholder="🔍 Filtrar nas 30 expressões (ex: piece of cake, break a leg, cold feet, elephant, midnight oil, segredo, sorte)..." onkeyup="filterIdioms()">
+            </div>
+
+            <div class="table-responsive-wrapper">
+                <table class="idioms-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 38%;">Expressão Idiomática + Pronúncia (IPA)</th>
+                            <th style="width: 62%;">Significado em Português + Exemplo de Uso (Áudio)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="idiomsTableBody"></tbody>
+                </table>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_44_1">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_44_1">📝 Minhas Observações – Seção 44.1 (30 Expressões Idiomáticas)</label>
+                    <span class="obs-save-badge" id="badge_obs_44_1">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_44_1" class="obs-textarea" data-section-name="44.1 30 Expressões Idiomáticas" placeholder="Anote as 5 expressões idiomáticas que você mais gostou e tente criar uma frase real com cada uma..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_44_1"></div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 44.2: 10 MINI-DIÁLOGOS ==================== -->
+        <section id="sec-44-2">
+            <h2>44.2 Mini-Diálogos com Expressões Idiomáticas (10 Situações) <span class="emoji-small">💬🔊</span></h2>
+            <p>Veja como as expressões idiomáticas funcionam naturalmente em conversas reais. Clique em <strong>▶ Ouvir Diálogo</strong> para escutar as duas falas em sequência:</p>
+
+            <div class="search-box">
+                <input type="text" id="dialogueSearch" class="search-input" placeholder="🔍 Filtrar nos 10 mini-diálogos (ex: exam, restaurant, John, presentation, surprise, pizza, invest)..." onkeyup="filterDialogues()">
+            </div>
+
+            <div id="dialoguesGrid" class="dialogues-grid"></div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_44_2">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_44_2">📝 Minhas Observações – Seção 44.2 (10 Mini-Diálogos)</label>
+                    <span class="obs-save-badge" id="badge_obs_44_2">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_44_2" class="obs-textarea" data-section-name="44.2 Mini-Diálogos" placeholder="Anote aqui expressões novas dos diálogos ou crie um mini-diálogo seu usando dois idioms..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_44_2"></div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 44.3: TAREFA EXTRA + QUIZ INTERATIVO ==================== -->
+        <section id="sec-44-3" class="extra-task">
+            <h3 style="margin-top:0; border-left-color: var(--purple); color: #6c3483;">44.3 Tarefa Extra: Diálogo no Trabalho, Áudio e Quiz Interativo <span class="emoji-small">✍️🎧</span></h3>
+            <p>Leia e escute o diálogo abaixo onde dois colegas (<strong>Liam e Chloe</strong>) conversam sobre um projeto desafiador. Preste atenção nos <strong>12 idioms</strong> espalhados pela conversa e tente traduzir o diálogo na sua caixa de observações!</p>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <strong style="color: #6c3483;">💼 Dialogue: Liam & Chloe's Challenging Project</strong>
+                    <button id="storyAudioBtn" class="audio-btn-pill" onclick="toggleStoryAudio()">🔊 Ouvir Diálogo Completo</button>
+                </div>
+
+                <div id="storyDialogueContainer"></div>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <p><strong>Quiz 1 (Compreensão do Diálogo):</strong> What is Chloe's attitude towards helping Liam?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Chloe ofereceu ajuda espontaneamente e disse &ldquo;No problem&rdquo;.')">a) She is reluctant and thinks he is asking for too much.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela disse exatamente o contrário: que ajudar Liam é &ldquo;a piece of cake&rdquo; (muito fácil)!')">b) She thinks it's a very difficult task but is willing to try.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q1', 'Perfeito! Chloe se ofereceu para ajudar depois do trabalho e disse: &ldquo;For you, helping is a piece of cake.&rdquo; (Ela fica feliz em ajudar e considera fácil!).')">c) She is happy to help and considers it an easy task for her.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela demonstrou total apoio e confiança no trabalho em equipe.')">d) She agrees to help but warns him not to expect much.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ela não quer tomar o projeto dele; ela quer ajudar na preparação para a apresentação dele amanhã.')">e) She wants to take over the entire project from him.</button>
+                    <div id="feedback-q1" class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>Quiz 2 (Domínio dos Idioms):</strong> Quando Liam diz <em>"I feel like I <strong>bit off more than I could chew</strong> with this task"</em>, o que ele realmente quer dizer?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! Não tem nada a ver com comer demais — é uma expressão figurada!')">a) Que ele comeu rápido demais durante o almoço.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q2', 'Exato! &ldquo;Bite off more than you can chew&rdquo; significa dar um passo maior que a perna / assumir uma responsabilidade maior do que consegue dar conta!')">b) Que ele deu um passo maior que a perna (assumiu algo mais difícil do que esperava).</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! Contar um segredo seria &ldquo;spill the beans&rdquo; ou &ldquo;let the cat out of the bag&rdquo;.')">c) Que ele contou um segredo sobre o projeto para o chefe.</button>
+                    <div id="feedback-q2" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_44_3" style="margin-bottom:0;">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_44_3">📝 Minhas Observações – Tarefa Extra (Tradução de Liam & Chloe e Anotações)</label>
+                    <span class="obs-save-badge" id="badge_obs_44_3">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_44_3" class="obs-textarea" data-section-name="Tarefa Extra (Tradução)" placeholder="Escreva aqui sua tradução do diálogo entre Liam e Chloe ou anote expressões novas (I owe you one, face it head-on, burn the midnight oil)..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_44_3"></div>
+            </div>
+        </section>
+
+        <!-- ==================== CONCLUSÃO ==================== -->
+        <section id="conclusao">
+            <h3>Conclusão da Aula 44 <span class="emoji-small">🥳</span></h3>
+            <div class="nota-dica">
+                <p><strong>Parabéns por concluir a Aula 44!</strong> Você explorou o fascinante mundo das expressões idiomáticas, aprendendo 30 das mais comuns e vendo como elas aparecem em diálogos reais para tornar seu inglês muito mais natural e expressivo. Lembre-se de que os <em>idioms</em> são uma parte vibrante da língua e da cultura.</p>
+                <p style="margin-bottom:0;">Continue praticando e explorando o idioma — o aprendizado é uma aventura contínua! E na sequência do Módulo 8 (<strong>Aula 45: Provérbios e Frases Famosas</strong>), vamos continuar enriquecendo ainda mais o seu inglês. <strong>Break a leg!</strong> <span class="emoji-small">🌟📚🎉</span></p>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_final">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_final">📝 Observações Gerais e Resumo Pessoal da Aula 44</label>
+                    <span class="obs-save-badge" id="badge_obs_final">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_final" class="obs-textarea" data-section-name="Resumo Geral da Aula 44" placeholder="Espaço livre para seu resumo final da Aula 44 ou sua lista pessoal de idioms favoritos..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_final"></div>
+            </div>
+        </section>
+
+        <!-- BOTÕES INFERIORES: MENU PRINCIPAL + PDF -->
+        <div class="top-actions" style="margin-top: 26px;">
+            <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
+            <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
+        </div>
+    </div>
+
     <script>
-        let voices = [];
-        
-        function loadVoices() {
-            voices = window.speechSynthesis.getVoices();
+        // =========================================================================
+        // 1. BASE INTEGRAL DA AULA 44 (30 IDIOMS + 10 MINI-DIÁLOGOS + TAREFA EXTRA)
+        // =========================================================================
+        const idiomsData = [
+            {
+                idiom: "A piece of cake",
+                meaning: "Muito fácil, \"mamão com açúcar\"",
+                exHtml: "The exam was <span class=\"example-word\">a piece of cake</span>.",
+                exPt: "A prova foi muito fácil (mamão com açúcar).",
+                ipa: "/ə piːs əv keɪk/",
+                phon: "(ã píis óv kêik)"
+            },
+            {
+                idiom: "Break a leg",
+                meaning: "Boa sorte!",
+                exHtml: "You have a performance tonight? <span class=\"example-word\">Break a leg</span>!",
+                exPt: "Você tem uma apresentação hoje à noite? Boa sorte!",
+                ipa: "/breɪk ə leɡ/",
+                phon: "(brêik ã lég)"
+            },
+            {
+                idiom: "Cost an arm and a leg",
+                meaning: "Custar os olhos da cara",
+                exHtml: "That new phone <span class=\"example-word\">costs an arm and a leg</span>.",
+                exPt: "Aquele celular novo custa os olhos da cara.",
+                ipa: "/kɔːsts ən ɑːrm ænd ə leɡ/",
+                phon: "(cósts ãn árm énd ã lég)"
+            },
+            {
+                idiom: "Hit the books",
+                meaning: "Enfiar a cara nos livros (estudar muito)",
+                exHtml: "I have a big exam, so I need to <span class=\"example-word\">hit the books</span>.",
+                exPt: "Eu tenho uma prova importante, então preciso enfiar a cara nos livros.",
+                ipa: "/hɪt ðə bʊks/",
+                phon: "(rêt dhã búks)"
+            },
+            {
+                idiom: "Under the weather",
+                meaning: "Sentir-se indisposto, doente",
+                exHtml: "I'm feeling a bit <span class=\"example-word\">under the weather</span> today.",
+                exPt: "Estou me sentindo um pouco indisposto hoje.",
+                ipa: "/ˈʌndər ðə ˈweðər/",
+                phon: "(ân-dãr dhã ué-dhãr)"
+            },
+            {
+                idiom: "Once in a blue moon",
+                meaning: "Muito raramente",
+                exHtml: "We only see our cousins <span class=\"example-word\">once in a blue moon</span>.",
+                exPt: "Nós só vemos nossos primos muito raramente.",
+                ipa: "/wʌns ɪn ə bluː muːn/",
+                phon: "(uâns în ã blúu múun)"
+            },
+            {
+                idiom: "Bite the bullet",
+                meaning: "Encarar uma situação difícil",
+                exHtml: "I had to <span class=\"example-word\">bite the bullet</span> and apologize.",
+                exPt: "Eu tive que engolir o orgulho (encarar a situação difícil) e pedir desculpas.",
+                ipa: "/baɪt ðə ˈbʊlɪt/",
+                phon: "(báit dhã bú-lêt)"
+            },
+            {
+                idiom: "Get cold feet",
+                meaning: "Ficar com medo, \"amarelar\"",
+                exHtml: "He was going to ask her out, but he <span class=\"example-word\">got cold feet</span>.",
+                exPt: "Ele ia convidá-la para sair, mas amarelou (ficou com medo).",
+                ipa: "/ɡɑːt koʊld fiːt/",
+                phon: "(gót côuld fíit)"
+            },
+            {
+                idiom: "Spill the beans",
+                meaning: "Contar um segredo (dar com a língua nos dentes)",
+                exHtml: "Someone <span class=\"example-word\">spilled the beans</span> about the surprise party.",
+                exPt: "Alguém contou o segredo sobre a festa surpresa.",
+                ipa: "/spɪld ðə biːnz/",
+                phon: "(spêld dhã bíinz)"
+            },
+            {
+                idiom: "A blessing in disguise",
+                meaning: "Um mal que vem para o bem",
+                exHtml: "Losing that job was <span class=\"example-word\">a blessing in disguise</span>.",
+                exPt: "Perder aquele emprego foi um mal que veio para o bem.",
+                ipa: "/ə ˈblesɪŋ ɪn dɪsˈɡaɪz/",
+                phon: "(ã blé-sin în dês-gáiz)"
+            },
+            {
+                idiom: "Call it a day",
+                meaning: "Encerrar o expediente / Dar por encerrado",
+                exHtml: "Let's <span class=\"example-word\">call it a day</span> and go home.",
+                exPt: "Vamos encerrar o expediente por hoje e ir para casa.",
+                ipa: "/kɔːl ɪt ə deɪ/",
+                phon: "(cól êt ã dêi)"
+            },
+            {
+                idiom: "Get out of hand",
+                meaning: "Fugir do controle",
+                exHtml: "The situation is starting to <span class=\"example-word\">get out of hand</span>.",
+                exPt: "A situação está começando a sair do controle.",
+                ipa: "/ɡet aʊt əv hænd/",
+                phon: "(guét áut óv rénd)"
+            },
+            {
+                idiom: "Hit the sack",
+                meaning: "Ir para a cama, ir dormir",
+                exHtml: "I'm tired, I'm going to <span class=\"example-word\">hit the sack</span>.",
+                exPt: "Estou cansado, vou para a cama (vou dormir).",
+                ipa: "/hɪt ðə sæk/",
+                phon: "(rêt dhã sék)"
+            },
+            {
+                idiom: "Miss the boat",
+                meaning: "Perder a oportunidade",
+                exHtml: "He <span class=\"example-word\">missed the boat</span> by not applying for that job sooner.",
+                exPt: "Ele perdeu a oportunidade por não se candidatar àquela vaga mais cedo.",
+                ipa: "/mɪst ðə boʊt/",
+                phon: "(mêst dhã bôut)"
+            },
+            {
+                idiom: "On the ball",
+                meaning: "Alerta, eficiente, atento(a)",
+                exHtml: "Our new manager is really <span class=\"example-word\">on the ball</span>.",
+                exPt: "Nosso novo gerente é muito eficiente e atento.",
+                ipa: "/ɑːn ðə bɔːl/",
+                phon: "(ón dhã ból)"
+            },
+            {
+                idiom: "Pull someone's leg",
+                meaning: "Enganar de brincadeira, zoar alguém",
+                exHtml: "Are you just <span class=\"example-word\">pulling my leg</span>?",
+                exPt: "Você está só tirando sarro de mim (brincando comigo)?",
+                ipa: "/ˈpʊlɪŋ maɪ leɡ/",
+                phon: "(pú-lin mái lég)"
+            },
+            {
+                idiom: "Speak of the devil",
+                meaning: "Falando no diabo (quando a pessoa aparece)",
+                exHtml: "Hi Tom, <span class=\"example-word\">speak of the devil</span>, we were just talking about you.",
+                exPt: "Oi Tom, falando no diabo, nós estávamos justamente falando de você.",
+                ipa: "/spiːk əv ðə ˈdevl/",
+                phon: "(spíik óv dhã dé-võl)"
+            },
+            {
+                idiom: "See eye to eye",
+                meaning: "Concordar plenamente",
+                exHtml: "My sister and I don't always <span class=\"example-word\">see eye to eye</span>.",
+                exPt: "Minha irmã e eu nem sempre concordamos plenamente.",
+                ipa: "/siː aɪ tu aɪ/",
+                phon: "(síi ái tu ái)"
+            },
+            {
+                idiom: "When pigs fly",
+                meaning: "No dia de São Nunca (impossível acontecer)",
+                exHtml: "He'll clean his room <span class=\"example-word\">when pigs fly</span>.",
+                exPt: "Ele vai limpar o quarto dele no dia de São Nunca.",
+                ipa: "/wen pɪɡz flaɪ/",
+                phon: "(uén pêgz flái)"
+            },
+            {
+                idiom: "The best of both worlds",
+                meaning: "O melhor de dois mundos",
+                exHtml: "Working from home gives me <span class=\"example-word\">the best of both worlds</span>.",
+                exPt: "Trabalhar de casa me dá o melhor de dois mundos.",
+                ipa: "/ðə best əv boʊθ wɜːrldz/",
+                phon: "(dhã bést óv bôuth uãrldz)"
+            },
+            {
+                idiom: "Add insult to injury",
+                meaning: "Piorar uma situação ruim",
+                exHtml: "To <span class=\"example-word\">add insult to injury</span>, they also lost my luggage.",
+                exPt: "Para piorar ainda mais a situação, eles também perderam minha bagagem.",
+                ipa: "/æd ˈɪnsʌlt tu ˈɪndʒəri/",
+                phon: "(éd ên-sâlt tu ên-djã-ri)"
+            },
+            {
+                idiom: "Barking up the wrong tree",
+                meaning: "Acusar a pessoa errada / Procurar no lugar errado",
+                exHtml: "If you think I broke it, you're <span class=\"example-word\">barking up the wrong tree</span>.",
+                exPt: "Se você acha que eu quebrei isso, está acusando a pessoa errada.",
+                ipa: "/ˈbɑːrkɪŋ ʌp ðə rɔːŋ triː/",
+                phon: "(bár-kin âp dhã rón tríi)"
+            },
+            {
+                idiom: "Beat around the bush",
+                meaning: "Fazer rodeios, enrolar",
+                exHtml: "Stop <span class=\"example-word\">beating around the bush</span> and tell me the truth.",
+                exPt: "Pare de enrolar (fazer rodeios) e me diga a verdade.",
+                ipa: "/biːt əˈraʊnd ðə bʊʃ/",
+                phon: "(bíit ã-ráund dhã búsh)"
+            },
+            {
+                idiom: "Bite off more than you can chew",
+                meaning: "Dar um passo maior que a perna",
+                exHtml: "He <span class=\"example-word\">bit off more than he could chew</span> with that project.",
+                exPt: "Ele deu um passo maior que a perna com aquele projeto.",
+                ipa: "/baɪt ɔːf mɔːr ðæn ju kæn tʃuː/",
+                phon: "(báit óf mór dhén iu kén tchúu)"
+            },
+            {
+                idiom: "Burn the midnight oil",
+                meaning: "Virar a noite trabalhando ou estudando",
+                exHtml: "She had to <span class=\"example-word\">burn the midnight oil</span> to finish her thesis.",
+                exPt: "Ela teve que virar a noite trabalhando para terminar a tese dela.",
+                ipa: "/bɜːrn ðə ˈmɪdnaɪt ɔɪl/",
+                phon: "(bãrn dhã mêd-náit ói-õl)"
+            },
+            {
+                idiom: "Cut corners",
+                meaning: "Fazer algo da forma mais fácil/barata (comprometendo a qualidade)",
+                exHtml: "The company was accused of <span class=\"example-word\">cutting corners</span> on safety.",
+                exPt: "A empresa foi acusada de economizar de forma irresponsável na segurança.",
+                ipa: "/kʌt ˈkɔːrnərz/",
+                phon: "(cât cór-nãrz)"
+            },
+            {
+                idiom: "Go the extra mile",
+                meaning: "Fazer um esforço adicional",
+                exHtml: "She always <span class=\"example-word\">goes the extra mile</span> to help clients.",
+                exPt: "Ela sempre faz um esforço extra para ajudar os clientes.",
+                ipa: "/ɡoʊ ði ˈekstrə maɪl/",
+                phon: "(gôu dhí éks-trã mái-õl)"
+            },
+            {
+                idiom: "The elephant in the room",
+                meaning: "Um problema óbvio que todos evitam mencionar",
+                exHtml: "His resignation was the <span class=\"example-word\">elephant in the room</span>.",
+                exPt: "A demissão dele era o problema óbvio que todos evitavam mencionar.",
+                ipa: "/ði ˈelɪfənt ɪn ðə ruːm/",
+                phon: "(dhí é-lĩ-fãnt în dhã rúum)"
+            },
+            {
+                idiom: "Let the cat out of the bag",
+                meaning: "Deixar escapar um segredo",
+                exHtml: "He <span class=\"example-word\">let the cat out of the bag</span> about the surprise.",
+                exPt: "Ele deixou escapar o segredo sobre a surpresa.",
+                ipa: "/let ðə kæt aʊt əv ðə bæɡ/",
+                phon: "(lét dhã két áut óv dhã bég)"
+            },
+            {
+                idiom: "Rule of thumb",
+                meaning: "Regra geral, prática comum",
+                exHtml: "As a <span class=\"example-word\">rule of thumb</span>, save 10% of your income.",
+                exPt: "Como regra geral, economize 10% da sua renda.",
+                ipa: "/ruːl əv θʌm/",
+                phon: "(rúul óv thâm)"
+            }
+        ];
+
+        const miniDialogues = [
+            {
+                num: 1, title: "Estudando para uma Prova",
+                a: { sp: "Bia", html: "I'm so glad that's over. The exam was <span class=\"example-word\">a piece of cake</span>!", pt: "Que bom que isso acabou. A prova foi mamão com açúcar!" },
+                b: { sp: "Leo", html: "Really? I had to <span class=\"example-word\">hit the books</span> all weekend to feel prepared.", pt: "Sério? Eu tive que enfiar a cara nos livros o fim de semana inteiro para me sentir preparado." }
+            },
+            {
+                num: 2, title: "Um Restaurante Caro",
+                a: { sp: "Carla", html: "I'd love to go to that new restaurant, but I hear it <span class=\"example-word\">costs an arm and a leg</span>.", pt: "Eu adoraria ir naquele restaurante novo, mas ouvi dizer que custa os olhos da cara." },
+                b: { sp: "Pedro", html: "I know! We can only afford to go there <span class=\"example-word\">once in a blue moon</span>.", pt: "Eu sei! Nós só podemos arcar com ir lá muito raramente." }
+            },
+            {
+                num: 3, title: "Um Dia de Trabalho",
+                a: { sp: "Manager", html: "Are you okay, John? You seem a bit quiet.", pt: "Você está bem, John? Você parece um pouco quieto." },
+                b: { sp: "John", html: "I'm just feeling a bit <span class=\"example-word\">under the weather</span>. I think I'll <span class=\"example-word\">call it a day</span> soon.", pt: "Estou me sentindo um pouco indisposto. Acho que vou encerrar o expediente logo." }
+            },
+            {
+                num: 4, title: "Antes da Apresentação",
+                a: { sp: "Sofia", html: "I'm so nervous about my speech. I think I'm starting to <span class=\"example-word\">get cold feet</span>.", pt: "Estou tão nervosa com o meu discurso. Acho que estou começando a amarelar." },
+                b: { sp: "Ana", html: "Don't worry, you'll be amazing. Go out there and <span class=\"example-word\">break a leg</span>!", pt: "Não se preocupe, você vai arrasar. Vá lá e boa sorte!" }
+            },
+            {
+                num: 5, title: "Planejando uma Surpresa",
+                a: { sp: "Maria", html: "Who told him about the party? I thought it was a secret!", pt: "Quem contou para ele sobre a festa? Eu achei que fosse segredo!" },
+                b: { sp: "David", html: "I think it was Mark. He accidentally <span class=\"example-word\">spilled the beans</span>.", pt: "Acho que foi o Mark. Ele deixou o segredo escapar sem querer." }
+            },
+            {
+                num: 6, title: "Uma Decisão Difícil",
+                a: { sp: "Laura", html: "I need to have a serious talk with my boss, but I'm afraid.", pt: "Preciso ter uma conversa séria com o meu chefe, mas estou com medo." },
+                b: { sp: "Lucas", html: "Sometimes you just have to <span class=\"example-word\">bite the bullet</span>. Stop <span class=\"example-word\">beating around the bush</span> and just do it.", pt: "Às vezes você só precisa encarar a situação difícil. Pare de enrolar e simplesmente faça." }
+            },
+            {
+                num: 7, title: "Uma Reviravolta Inesperada",
+                a: { sp: "Sara", html: "I was so upset when I lost my job last year.", pt: "Fiquei tão chateada quando perdi meu emprego no ano passado." },
+                b: { sp: "Ben", html: "But now you have your own successful business. It was really <span class=\"example-word\">a blessing in disguise</span>, wasn't it?", pt: "Mas agora você tem seu próprio negócio de sucesso. Foi realmente um mal que veio para o bem, não foi?" }
+            },
+            {
+                num: 8, title: "Problemas no Projeto",
+                a: { sp: "Julia", html: "The launch is next week and the team isn't communicating well.", pt: "O lançamento é na próxima semana e a equipe não está se comunicando bem." },
+                b: { sp: "Robert", html: "I know. We need to address the <span class=\"example-word\">elephant in the room</span> before things <span class=\"example-word\">get out of hand</span>.", pt: "Eu sei. Precisamos lidar com o problema óbvio que todos evitam antes que as coisas fujam do controle." }
+            },
+            {
+                num: 9, title: "Planos para o Fim de Semana",
+                a: { sp: "Chloe", html: "What should we do this weekend?", pt: "O que deveríamos fazer neste fim de semana?" },
+                b: { sp: "Liam", html: "I'm exhausted. Honestly, I just want to order a pizza and <span class=\"example-word\">hit the sack</span> early.", pt: "Estou exausto. Sinceramente, eu só quero pedir uma pizza e ir dormir cedo." }
+            },
+            {
+                num: 10, title: "Oportunidade de Investimento",
+                a: { sp: "Manager", html: "The deadline to invest in this new technology is today.", pt: "O prazo para investir nessa nova tecnologia é hoje." },
+                b: { sp: "Employee", html: "I'm still not sure. I don't want to <span class=\"example-word\">miss the boat</span>, but it seems risky.", pt: "Ainda não tenho certeza. Não quero perder a oportunidade, mas parece arriscado." }
+            }
+        ];
+
+        const extraStoryLines = [
+            { cls: "sp-liam", sp: "Liam", pitch: 0.92, html: "I'm so stressed. I have to finish this presentation by tomorrow morning. I guess I'll have to <span class=\"example-word\">burn the midnight oil</span> again tonight." },
+            { cls: "sp-chloe", sp: "Chloe", pitch: 1.1, html: "I know the feeling. Just be careful not to <span class=\"example-word\">cut corners</span> just to finish it quickly. The boss is really <span class=\"example-word\">on the ball</span> and will notice any mistakes." },
+            { cls: "sp-liam", sp: "Liam", pitch: 0.92, html: "You're right. I feel like I <span class=\"example-word\">bit off more than I could chew</span> with this task. It's much harder than I expected." },
+            { cls: "sp-chloe", sp: "Chloe", pitch: 1.1, html: "Well, don't <span class=\"example-word\">get cold feet</span> now. I can help you if you want. We can <span class=\"example-word\">hit the books</span> together for an hour after work." },
+            { cls: "sp-liam", sp: "Liam", pitch: 0.92, html: "Really? That would be great! I was afraid to ask." },
+            { cls: "sp-chloe", sp: "Chloe", pitch: 1.1, html: "No problem. We don't always <span class=\"example-word\">see eye to eye</span> on everything, but we're a team. Getting this done properly will be <span class=\"example-word\">the best of both worlds</span> for us and the company." },
+            { cls: "sp-liam", sp: "Liam", pitch: 0.92, html: "I owe you one. I was really feeling <span class=\"example-word\">under the weather</span> about this whole situation." },
+            { cls: "sp-chloe", sp: "Chloe", pitch: 1.1, html: "Don't worry about it. For you, helping is <span class=\"example-word\">a piece of cake</span>. Now, let's stop <span class=\"example-word\">beating around the bush</span> and start planning." },
+            { cls: "sp-liam", sp: "Liam", pitch: 0.92, html: "Okay, you're right. I was afraid of addressing the main problem, which has been the <span class=\"example-word\">elephant in the room</span> for weeks." },
+            { cls: "sp-chloe", sp: "Chloe", pitch: 1.1, html: "Exactly. We need to face it head-on. But we'll finish this project, and then we won't see another one like it for a long time, maybe <span class=\"example-word\">once in a blue moon</span>." },
+            { cls: "sp-liam", sp: "Liam", pitch: 0.92, html: "I hope so. The budget for this was huge. I heard it <span class=\"example-word\">cost an arm and a leg</span>." },
+            { cls: "sp-chloe", sp: "Chloe", pitch: 1.1, html: "It did. So let's do a great job. For your presentation tomorrow, <span class=\"example-word\">break a leg</span>!" }
+        ];
+
+        const STORAGE_PREFIX = 'inglesipa_aula44_';
+
+        function stripHtml(str) {
+            return String(str || '').replace(/<[^>]+>/g, '');
         }
 
-        loadVoices();
+        // =========================================================================
+        // 2. RENDERIZAÇÃO DOS 30 IDIOMS, 10 MINI-DIÁLOGOS E TAREFA EXTRA
+        // =========================================================================
+        function renderIdiomsTable() {
+            const tbody = document.getElementById('idiomsTableBody');
+            tbody.innerHTML = idiomsData.map((item, idx) => {
+                const searchData = `#${idx + 1} ${item.idiom} ${item.meaning} ${stripHtml(item.exHtml)} ${item.exPt}`.toLowerCase().replace(/"/g, '&quot;');
+                return `
+                <tr class="idiom-row" data-search="${searchData}">
+                    <td>
+                        <div>
+                            <span class="num-badge">${idx + 1}</span>
+                            <span class="idiom-title">${item.idiom}</span>
+                            <button class="audio-btn-inline" onclick="playIdiomPhrase(${idx})" title="Ouvir a expressão '${item.idiom}'">🔊</button>
+                        </div>
+                        <span class="ipa-symbol">${item.ipa}</span>
+                        <span class="character-portuguese-phonetics">${item.phon}</span>
+                    </td>
+                    <td>
+                        <span class="idiom-meaning">💡 ${item.meaning}</span>
+                        <div style="margin-top:6px;">
+                            <span class="example-en">${item.exHtml}</span>
+                            <button class="audio-btn-inline" onclick="playIdiomExample(${idx})" title="Ouvir frase de exemplo #${idx + 1}">🔊</button>
+                        </div>
+                        <span class="example-pt">${item.exPt}</span>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
 
-        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        function renderMiniDialogues() {
+            const grid = document.getElementById('dialoguesGrid');
+            grid.innerHTML = miniDialogues.map((d, idx) => {
+                const searchData = `#${d.num} ${d.title} ${d.a.sp} ${stripHtml(d.a.html)} ${d.a.pt} ${d.b.sp} ${stripHtml(d.b.html)} ${d.b.pt}`.toLowerCase().replace(/"/g, '&quot;');
+                return `
+                <article class="dialogue-card" id="dcard_${idx}" data-search="${searchData}">
+                    <div class="dialogue-card-header">
+                        <div class="dialogue-title-wrap">
+                            <span class="num-badge">${d.num}</span>
+                            <span class="dialogue-title">Diálogo ${d.num}: ${d.title}</span>
+                        </div>
+                        <button class="play-pair-btn" id="pairBtn_${idx}" onclick="playDialoguePair(${idx})" title="Ouvir este mini-diálogo em sequência">▶ Ouvir Diálogo</button>
+                    </div>
+                    <div class="dialogue-line">
+                        <div class="speaker-row">
+                            <span class="speaker">${d.a.sp}:</span>
+                            <button class="audio-btn-inline" onclick="playSingleMiniLine(${idx}, 'a')" title="Ouvir fala de ${d.a.sp}">🔊</button>
+                        </div>
+                        <span class="english-text">${d.a.html}</span>
+                        <span class="portuguese-translation">${d.a.pt}</span>
+                    </div>
+                    <div class="dialogue-line reply">
+                        <div class="speaker-row">
+                            <span class="speaker">${d.b.sp}:</span>
+                            <button class="audio-btn-inline" onclick="playSingleMiniLine(${idx}, 'b')" title="Ouvir resposta de ${d.b.sp}">🔊</button>
+                        </div>
+                        <span class="english-text">${d.b.html}</span>
+                        <span class="portuguese-translation">${d.b.pt}</span>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        function renderExtraStory() {
+            const box = document.getElementById('storyDialogueContainer');
+            box.innerHTML = extraStoryLines.map((line, idx) => `
+                <div class="story-turn ${line.cls}">
+                    <div><strong>${line.sp}:</strong> ${line.html}</div>
+                    <button class="audio-btn-inline" onclick="playStorySingleLine(${idx})" title="Ouvir fala de ${line.sp}">🔊</button>
+                </div>`
+            ).join('');
+        }
+
+        function filterIdioms() {
+            const q = document.getElementById('idiomSearch').value.toLowerCase();
+            document.querySelectorAll('.idiom-row').forEach(row => {
+                row.style.display = row.getAttribute('data-search').includes(q) ? '' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        function filterDialogues() {
+            const q = document.getElementById('dialogueSearch').value.toLowerCase();
+            miniDialogues.forEach((_, idx) => {
+                const card = document.getElementById(`dcard_${idx}`);
+                card.style.display = card.getAttribute('data-search').includes(q) ? '' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        // =========================================================================
+        // 3. SISTEMA AVANÇADO DE DESENHO, FORMAS, CARIMBOS E TRAVA REAL DE TELA
+        // =========================================================================
+        const DRAWINGS_KEY = 'drawings_v2';
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const drawLayer = document.getElementById('drawLayer');
+        const lessonBook = document.getElementById('lessonBook');
+
+        let penDockOpen = false;
+        let currentTool = 'pen'; // pen | highlighter | rect | ellipse | arrow | stamp-question | stamp-x | stamp-check | eraser
+        let currentColor = '#e11d48';
+        let currentPenSize = 4;
+        let strokesHidden = false;
+        let strokes = [];
+        let isDrawing = false;
+        let isErasing = false;
+        let activeStroke = null;
+        let activeEl = null;
+
+        // BLOQUEIO TOTAL DE ROLAGEM NO CELULAR / TABLET / DESKTOP QUANDO A CANETA ESTIVER ATIVA
+        function preventTouchScroll(e) {
+            if (!penDockOpen) return;
+            if (e.target && (e.target.closest('#penDock') || e.target.closest('#penFab'))) {
+                return;
+            }
+            e.preventDefault();
+        }
+
+        function preventWheelScroll(e) {
+            if (!penDockOpen) return;
+            e.preventDefault();
+        }
+
+        document.addEventListener('touchmove', preventTouchScroll, { passive: false });
+        document.addEventListener('wheel', preventWheelScroll, { passive: false });
+
+        // Atalho seguro no teclado (apenas ESC para destravar a tela sem conflitar com letras)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && penDockOpen) {
+                closePenDock();
+                showToast('🔓 Tela destravada para leitura e rolagem!');
+            }
+        });
+
+        function syncSvgSize() {
+            if (!lessonBook || !drawLayer) return;
+            const w = lessonBook.clientWidth;
+            const h = lessonBook.scrollHeight;
+            drawLayer.setAttribute('width', w);
+            drawLayer.setAttribute('height', h);
+            drawLayer.style.height = h + 'px';
+        }
+
+        function buildSmoothPath(points) {
+            if (!points || points.length === 0) return '';
+            if (points.length === 1) {
+                const [x, y] = points[0];
+                return `M ${x} ${y} L ${x + 0.1} ${y + 0.1}`;
+            }
+            let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+            for (let i = 1; i < points.length - 1; i++) {
+                const midX = ((points[i][0] + points[i + 1][0]) / 2).toFixed(1);
+                const midY = ((points[i][1] + points[i + 1][1]) / 2).toFixed(1);
+                d += ` Q ${points[i][0].toFixed(1)} ${points[i][1].toFixed(1)}, ${midX} ${midY}`;
+            }
+            const last = points[points.length - 1];
+            d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+            return d;
+        }
+
+        function createSvgElementForStroke(s) {
+            if (s.tool === 'pen' || s.tool === 'highlighter') {
+                const path = document.createElementNS(svgNS, 'path');
+                path.setAttribute('d', buildSmoothPath(s.points));
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', s.color);
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                if (s.tool === 'highlighter') {
+                    path.setAttribute('stroke-width', s.width * 4.5);
+                    path.setAttribute('stroke-opacity', '0.36');
+                    path.classList.add('stroke-highlighter');
+                } else {
+                    path.setAttribute('stroke-width', s.width);
+                    path.setAttribute('stroke-opacity', '0.94');
+                }
+                return path;
+            }
+
+            if (s.tool === 'rect') {
+                const rect = document.createElementNS(svgNS, 'rect');
+                const x = Math.min(s.x1, s.x2);
+                const y = Math.min(s.y1, s.y2);
+                const w = Math.abs(s.x2 - s.x1);
+                const h = Math.abs(s.y2 - s.y1);
+                rect.setAttribute('x', x.toFixed(1));
+                rect.setAttribute('y', y.toFixed(1));
+                rect.setAttribute('width', w.toFixed(1));
+                rect.setAttribute('height', h.toFixed(1));
+                rect.setAttribute('rx', '4');
+                rect.setAttribute('fill', 'none');
+                rect.setAttribute('stroke', s.color);
+                rect.setAttribute('stroke-width', Math.max(2, s.width * 0.78));
+                rect.setAttribute('stroke-opacity', '0.94');
+                return rect;
+            }
+
+            if (s.tool === 'ellipse') {
+                const el = document.createElementNS(svgNS, 'ellipse');
+                const cx = (s.x1 + s.x2) / 2;
+                const cy = (s.y1 + s.y2) / 2;
+                const rx = Math.abs(s.x2 - s.x1) / 2;
+                const ry = Math.abs(s.y2 - s.y1) / 2;
+                el.setAttribute('cx', cx.toFixed(1));
+                el.setAttribute('cy', cy.toFixed(1));
+                el.setAttribute('rx', rx.toFixed(1));
+                el.setAttribute('ry', ry.toFixed(1));
+                el.setAttribute('fill', 'none');
+                el.setAttribute('stroke', s.color);
+                el.setAttribute('stroke-width', Math.max(2, s.width * 0.78));
+                el.setAttribute('stroke-opacity', '0.94');
+                return el;
+            }
+
+            if (s.tool === 'arrow') {
+                const g = document.createElementNS(svgNS, 'g');
+                const strokeW = Math.max(2, s.width * 0.65);
+
+                const line = document.createElementNS(svgNS, 'line');
+                line.setAttribute('x1', s.x1.toFixed(1));
+                line.setAttribute('y1', s.y1.toFixed(1));
+                line.setAttribute('x2', s.x2.toFixed(1));
+                line.setAttribute('y2', s.y2.toFixed(1));
+                line.setAttribute('stroke', s.color);
+                line.setAttribute('stroke-width', strokeW);
+                line.setAttribute('stroke-linecap', 'round');
+                g.appendChild(line);
+
+                const angle = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
+                const headLen = 10 + s.width * 1.3;
+                const spread = Math.PI / 6.5;
+
+                const hx1 = s.x2 - headLen * Math.cos(angle - spread);
+                const hy1 = s.y2 - headLen * Math.sin(angle - spread);
+                const hx2 = s.x2 - headLen * Math.cos(angle + spread);
+                const hy2 = s.y2 - headLen * Math.sin(angle + spread);
+
+                const head = document.createElementNS(svgNS, 'path');
+                head.setAttribute('d', `M ${hx1.toFixed(1)} ${hy1.toFixed(1)} L ${s.x2.toFixed(1)} ${s.y2.toFixed(1)} L ${hx2.toFixed(1)} ${hy2.toFixed(1)}`);
+                head.setAttribute('fill', 'none');
+                head.setAttribute('stroke', s.color);
+                head.setAttribute('stroke-width', strokeW);
+                head.setAttribute('stroke-linecap', 'round');
+                head.setAttribute('stroke-linejoin', 'round');
+                g.appendChild(head);
+                return g;
+            }
+
+            if (s.tool === 'stamp-question' || s.tool === 'stamp-x' || s.tool === 'stamp-check') {
+                const g = document.createElementNS(svgNS, 'g');
+                const cx = s.x;
+                const cy = s.y;
+                const sz = s.size || 24;
+                const sw = Math.max(2.6, s.width * 0.85);
+
+                if (s.tool === 'stamp-check') {
+                    const p = document.createElementNS(svgNS, 'path');
+                    p.setAttribute('d', `M ${(cx - 0.55 * sz).toFixed(1)} ${(cy + 0.04 * sz).toFixed(1)} L ${(cx - 0.14 * sz).toFixed(1)} ${(cy + 0.45 * sz).toFixed(1)} L ${(cx + 0.58 * sz).toFixed(1)} ${(cy - 0.45 * sz).toFixed(1)}`);
+                    p.setAttribute('fill', 'none');
+                    p.setAttribute('stroke', s.color);
+                    p.setAttribute('stroke-width', sw);
+                    p.setAttribute('stroke-linecap', 'round');
+                    p.setAttribute('stroke-linejoin', 'round');
+                    g.appendChild(p);
+                } else if (s.tool === 'stamp-x') {
+                    const p = document.createElementNS(svgNS, 'path');
+                    p.setAttribute('d', `M ${(cx - 0.44 * sz).toFixed(1)} ${(cy - 0.44 * sz).toFixed(1)} L ${(cx + 0.44 * sz).toFixed(1)} ${(cy + 0.44 * sz).toFixed(1)} M ${(cx + 0.44 * sz).toFixed(1)} ${(cy - 0.44 * sz).toFixed(1)} L ${(cx - 0.44 * sz).toFixed(1)} ${(cy + 0.44 * sz).toFixed(1)}`);
+                    p.setAttribute('fill', 'none');
+                    p.setAttribute('stroke', s.color);
+                    p.setAttribute('stroke-width', sw);
+                    p.setAttribute('stroke-linecap', 'round');
+                    g.appendChild(p);
+                } else if (s.tool === 'stamp-question') {
+                    const curve = document.createElementNS(svgNS, 'path');
+                    curve.setAttribute('d', `M ${(cx - 0.28 * sz).toFixed(1)} ${(cy - 0.24 * sz).toFixed(1)} C ${(cx - 0.28 * sz).toFixed(1)} ${(cy - 0.62 * sz).toFixed(1)}, ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.62 * sz).toFixed(1)}, ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.24 * sz).toFixed(1)} C ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.02 * sz).toFixed(1)}, ${cx.toFixed(1)} ${(cy + 0.02 * sz).toFixed(1)}, ${cx.toFixed(1)} ${(cy + 0.2 * sz).toFixed(1)}`);
+                    curve.setAttribute('fill', 'none');
+                    curve.setAttribute('stroke', s.color);
+                    curve.setAttribute('stroke-width', sw);
+                    curve.setAttribute('stroke-linecap', 'round');
+                    g.appendChild(curve);
+
+                    const dot = document.createElementNS(svgNS, 'circle');
+                    dot.setAttribute('cx', cx.toFixed(1));
+                    dot.setAttribute('cy', (cy + 0.46 * sz).toFixed(1));
+                    dot.setAttribute('r', Math.max(2, sw * 0.62).toFixed(1));
+                    dot.setAttribute('fill', s.color);
+                    g.appendChild(dot);
+                }
+                return g;
+            }
+            return null;
+        }
+
+        function renderAllStrokes() {
+            drawLayer.innerHTML = '';
+            strokes.forEach(s => {
+                const el = createSvgElementForStroke(s);
+                if (el) drawLayer.appendChild(el);
+            });
+            updateNotesSummary();
+        }
+
+        function saveStrokes() {
+            try {
+                const compact = strokes.map(s => {
+                    if (s.tool === 'pen' || s.tool === 'highlighter') {
+                        return {
+                            id: s.id, tool: s.tool, color: s.color, width: s.width,
+                            points: s.points.map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])
+                        };
+                    }
+                    if (s.tool === 'rect' || s.tool === 'ellipse' || s.tool === 'arrow') {
+                        return {
+                            id: s.id, tool: s.tool, color: s.color, width: s.width,
+                            x1: Math.round(s.x1 * 10) / 10, y1: Math.round(s.y1 * 10) / 10,
+                            x2: Math.round(s.x2 * 10) / 10, y2: Math.round(s.y2 * 10) / 10
+                        };
+                    }
+                    return {
+                        id: s.id, tool: s.tool, color: s.color, width: s.width,
+                        x: Math.round(s.x * 10) / 10, y: Math.round(s.y * 10) / 10, size: s.size
+                    };
+                });
+                window.localStorage.setItem(STORAGE_PREFIX + DRAWINGS_KEY, JSON.stringify(compact));
+            } catch (e) {
+                console.warn('Não foi possível salvar os desenhos no localStorage:', e);
+            }
+            updateNotesSummary();
+        }
+
+        function loadStrokes() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_PREFIX + DRAWINGS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        strokes = parsed;
+                        renderAllStrokes();
+                    }
+                }
+            } catch (e) {
+                strokes = [];
+            }
+        }
+
+        function getRelativePoint(e) {
+            const rect = lessonBook.getBoundingClientRect();
+            return [e.clientX - rect.left, e.clientY - rect.top];
+        }
+
+        function pointToSegmentDist(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+            let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+        }
+
+        function isPointHittingStroke(x, y, s) {
+            const tol = 18;
+            if (s.tool === 'pen' || s.tool === 'highlighter') {
+                const r = s.tool === 'highlighter' ? Math.max(tol, s.width * 2.5) : tol;
+                for (let i = 0; i < s.points.length; i++) {
+                    if (Math.hypot(s.points[i][0] - x, s.points[i][1] - y) <= r) return true;
+                }
+                return false;
+            }
+            if (s.tool === 'rect') {
+                const minX = Math.min(s.x1, s.x2), maxX = Math.max(s.x1, s.x2);
+                const minY = Math.min(s.y1, s.y2), maxY = Math.max(s.y1, s.y2);
+                return (
+                    pointToSegmentDist(x, y, minX, minY, maxX, minY) <= tol ||
+                    pointToSegmentDist(x, y, maxX, minY, maxX, maxY) <= tol ||
+                    pointToSegmentDist(x, y, maxX, maxY, minX, maxY) <= tol ||
+                    pointToSegmentDist(x, y, minX, maxY, minX, minY) <= tol
+                );
+            }
+            if (s.tool === 'ellipse') {
+                const cx = (s.x1 + s.x2) / 2, cy = (s.y1 + s.y2) / 2;
+                const rx = Math.max(4, Math.abs(s.x2 - s.x1) / 2);
+                const ry = Math.max(4, Math.abs(s.y2 - s.y1) / 2);
+                for (let a = 0; a < 36; a++) {
+                    const rad = (a / 36) * Math.PI * 2;
+                    const ex = cx + rx * Math.cos(rad);
+                    const ey = cy + ry * Math.sin(rad);
+                    if (Math.hypot(ex - x, ey - y) <= tol) return true;
+                }
+                return false;
+            }
+            if (s.tool === 'arrow') {
+                return pointToSegmentDist(x, y, s.x1, s.y1, s.x2, s.y2) <= tol;
+            }
+            if (s.tool.startsWith('stamp-')) {
+                const hitR = Math.max(22, (s.size || 24) * 0.85);
+                return Math.hypot(s.x - x, s.y - y) <= hitR;
+            }
+            return false;
+        }
+
+        function eraseAtPoint(x, y) {
+            const beforeLen = strokes.length;
+            strokes = strokes.filter(s => !isPointHittingStroke(x, y, s));
+            if (strokes.length !== beforeLen) {
+                renderAllStrokes();
+                saveStrokes();
+            }
+        }
+
+        drawLayer.addEventListener('pointerdown', (e) => {
+            if (!penDockOpen) return;
+            if (strokesHidden) toggleDrawingsVisibility();
+            e.preventDefault();
+            try { drawLayer.setPointerCapture(e.pointerId); } catch (err) {}
+            const [x, y] = getRelativePoint(e);
+
+            if (currentTool === 'eraser') {
+                isErasing = true;
+                eraseAtPoint(x, y);
+                return;
+            }
+
+            if (currentTool.startsWith('stamp-')) {
+                const stampSize = currentPenSize <= 2.5 ? 18 : (currentPenSize <= 4 ? 26 : 36);
+                const stamp = {
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    x, y,
+                    size: stampSize
+                };
+                strokes.push(stamp);
+                const el = createSvgElementForStroke(stamp);
+                if (el) drawLayer.appendChild(el);
+                saveStrokes();
+                return;
+            }
+
+            isDrawing = true;
+            const newId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+            if (currentTool === 'pen' || currentTool === 'highlighter') {
+                activeStroke = {
+                    id: newId,
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    points: [[x, y]]
+                };
+            } else {
+                activeStroke = {
+                    id: newId,
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    x1: x, y1: y,
+                    x2: x, y2: y
+                };
+            }
+
+            activeEl = createSvgElementForStroke(activeStroke);
+            if (activeEl) drawLayer.appendChild(activeEl);
+        });
+
+        drawLayer.addEventListener('pointermove', (e) => {
+            if (!penDockOpen) return;
+            const [x, y] = getRelativePoint(e);
+
+            if (isErasing && currentTool === 'eraser') {
+                e.preventDefault();
+                eraseAtPoint(x, y);
+                return;
+            }
+
+            if (!isDrawing || !activeStroke || !activeEl) return;
+            e.preventDefault();
+
+            if (activeStroke.tool === 'pen' || activeStroke.tool === 'highlighter') {
+                const pts = activeStroke.points;
+                const prev = pts[pts.length - 1];
+                if ((x - prev[0]) ** 2 + (y - prev[1]) ** 2 >= 9) {
+                    pts.push([x, y]);
+                    activeEl.setAttribute('d', buildSmoothPath(pts));
+                }
+            } else {
+                activeStroke.x2 = x;
+                activeStroke.y2 = y;
+                const updatedEl = createSvgElementForStroke(activeStroke);
+                if (updatedEl) {
+                    drawLayer.replaceChild(updatedEl, activeEl);
+                    activeEl = updatedEl;
+                }
+            }
+        });
+
+        function finishPointerAction() {
+            if (isErasing) {
+                isErasing = false;
+                return;
+            }
+            if (!isDrawing || !activeStroke) return;
+            isDrawing = false;
+
+            if (activeStroke.tool === 'rect' || activeStroke.tool === 'ellipse' || activeStroke.tool === 'arrow') {
+                const dist = Math.hypot(activeStroke.x2 - activeStroke.x1, activeStroke.y2 - activeStroke.y1);
+                if (dist < 6) {
+                    if (activeEl && activeEl.parentNode) activeEl.parentNode.removeChild(activeEl);
+                    activeStroke = null;
+                    activeEl = null;
+                    return;
+                }
+            }
+
+            strokes.push(activeStroke);
+            activeStroke = null;
+            activeEl = null;
+            saveStrokes();
+        }
+
+        drawLayer.addEventListener('pointerup', finishPointerAction);
+        drawLayer.addEventListener('pointercancel', finishPointerAction);
+
+        function togglePenMode() {
+            if (penDockOpen) {
+                closePenDock();
+            } else {
+                openPenDock('pen');
+            }
+        }
+
+        function openPenDock(initialTool) {
+            syncSvgSize();
+            penDockOpen = true;
+            document.documentElement.classList.add('drawing-locked');
+            document.body.classList.add('drawing-locked');
+            document.getElementById('penDock').classList.add('open');
+
+            const fab = document.getElementById('penFab');
+            fab.classList.add('is-locked-mode');
+            fab.innerHTML = '🔓 Destravar Tela';
+
+            setDrawTool(initialTool || 'pen');
+            if (initialTool === 'highlighter') {
+                const yellowSwatch = document.querySelector('.color-swatch[data-color="#facc15"]');
+                if (yellowSwatch) setDrawColor('#facc15', yellowSwatch);
+            }
+        }
+
+        function closePenDock() {
+            penDockOpen = false;
+            isDrawing = false;
+            isErasing = false;
+            document.documentElement.classList.remove('drawing-locked');
+            document.body.classList.remove('drawing-locked');
+            drawLayer.classList.remove('active-pen', 'active-stamp', 'active-eraser');
+            document.getElementById('penDock').classList.remove('open');
+
+            const fab = document.getElementById('penFab');
+            fab.classList.remove('is-locked-mode');
+            fab.innerHTML = '✏️ Caneta / Formas';
+
+            hideClearDrawConfirm();
+        }
+
+        function setDrawTool(tool) {
+            currentTool = tool;
+            const allToolIds = ['pen', 'highlighter', 'rect', 'ellipse', 'arrow', 'stamp-question', 'stamp-x', 'stamp-check', 'eraser'];
+            allToolIds.forEach(id => {
+                const b = document.getElementById('tool-' + id);
+                if (b) b.className = 'dock-btn';
+            });
+
+            drawLayer.classList.remove('active-pen', 'active-stamp', 'active-eraser');
+            const banner = document.getElementById('penModeBanner');
+            const activeBtn = document.getElementById('tool-' + tool);
+
+            if (tool === 'pen') {
+                if (activeBtn) activeBtn.classList.add('active');
+                drawLayer.classList.add('active-pen');
+                banner.textContent = '🔒 Tela TRAVADA (Caneta) — Escreva ou sublinhe livremente sem a tela rolar! Toque em "🔓 Destravar Tela" para rolar.';
+            } else if (tool === 'highlighter') {
+                if (activeBtn) activeBtn.classList.add('active-hl');
+                drawLayer.classList.add('active-pen');
+                banner.textContent = '🔒 Tela TRAVADA (Marca-texto) — Arraste sobre palavras ou expressões para destacar sem cobrir o texto.';
+            } else if (tool === 'rect' || tool === 'ellipse' || tool === 'arrow') {
+                if (activeBtn) activeBtn.classList.add('active-shape');
+                drawLayer.classList.add('active-pen');
+                const labelMap = {
+                    rect: 'Retângulo — Toque e arraste para enquadrar uma expressão ou frase.',
+                    ellipse: 'Círculo / Oval — Toque e arraste para circular qualquer palavra.',
+                    arrow: 'Seta Fina — Arraste do ponto de origem até a palavra que você quer apontar!'
+                };
+                banner.textContent = '🔒 Tela TRAVADA (' + labelMap[tool] + ')';
+            } else if (tool.startsWith('stamp-')) {
+                if (activeBtn) activeBtn.classList.add('active-stamp');
+                drawLayer.classList.add('active-stamp');
+                const stampNames = {
+                    'stamp-question': 'Interrogação (?)',
+                    'stamp-x': 'Símbolo X (✖️)',
+                    'stamp-check': 'Checkmark Correto (✔️)'
+                };
+                banner.textContent = '🔒 Tela TRAVADA (Carimbo ' + stampNames[tool] + ') — Basta dar 1 toque onde quiser carimbar (mude Fina/Média/Grossa para alterar o tamanho).';
+            } else {
+                if (activeBtn) activeBtn.classList.add('active-er');
+                drawLayer.classList.add('active-eraser');
+                banner.textContent = '🔒 Tela TRAVADA (Borracha) — Toque ou arraste sobre qualquer traço, forma ou carimbo para apagar.';
+            }
+        }
+
+        function setDrawColor(hex, btnEl) {
+            currentColor = hex;
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+            if (currentTool === 'eraser') setDrawTool('pen');
+        }
+
+        function setPenSize(size, btnEl) {
+            currentPenSize = size;
+            document.querySelectorAll('.size-pill').forEach(p => p.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+        }
+
+        function undoLastStroke() {
+            if (strokes.length === 0) {
+                showToast('Não há nenhuma marcação para desfazer.');
+                return;
+            }
+            strokes.pop();
+            renderAllStrokes();
+            saveStrokes();
+        }
+
+        function toggleDrawingsVisibility() {
+            strokesHidden = !strokesHidden;
+            drawLayer.classList.toggle('hidden-strokes', strokesHidden);
+            const btn = document.getElementById('toggleVisBtn');
+            btn.textContent = strokesHidden ? '👁️ Mostrar' : '👁️ Ocultar';
+        }
+
+        function showClearDrawConfirm() {
+            document.getElementById('clearDrawConfirm').classList.add('show');
+        }
+        function hideClearDrawConfirm() {
+            document.getElementById('clearDrawConfirm').classList.remove('show');
+        }
+        function confirmClearDrawings() {
+            strokes = [];
+            renderAllStrokes();
+            saveStrokes();
+            hideClearDrawConfirm();
+            showToast('🧹 Todas as marcações, formas e carimbos da Aula 44 foram apagados.');
+        }
+
+        // =========================================================================
+        // 4. SISTEMA DE OBSERVAÇÕES AUTO-SALVAS (LOCALSTORAGE + FALLBACK COOKIES)
+        // =========================================================================
+        const saveTimers = {};
+
+        function saveValue(key, val) {
+            const fullKey = STORAGE_PREFIX + key;
+            try {
+                window.localStorage.setItem(fullKey, val);
+            } catch (e) {
+                try {
+                    const encoded = encodeURIComponent(val.slice(0, 1500));
+                    document.cookie = `${fullKey}=${encoded}; max-age=31536000; path=/; SameSite=Lax`;
+                } catch (err) {
+                    console.warn('Armazenamento indisponível:', err);
+                }
+            }
+        }
+
+        function loadValue(key) {
+            const fullKey = STORAGE_PREFIX + key;
+            try {
+                const stored = window.localStorage.getItem(fullKey);
+                if (stored !== null) return stored;
+            } catch (e) {}
+            try {
+                const match = document.cookie.match(new RegExp('(?:^|; )' + fullKey.replace(/[.$?*|{}()[\]\\/+^]/g, '\\$&') + '=([^;]*)'));
+                return match ? decodeURIComponent(match[1]) : '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function deleteValue(key) {
+            const fullKey = STORAGE_PREFIX + key;
+            try { window.localStorage.removeItem(fullKey); } catch (e) {}
+            try { document.cookie = `${fullKey}=; max-age=0; path=/; SameSite=Lax`; } catch (e) {}
+        }
+
+        function syncNoteMirror(textarea) {
+            const id = textarea.id;
+            const mirror = document.getElementById('mirror_' + id);
+            const wrapper = document.querySelector(`[data-obs-wrapper="${id}"]`);
+            const text = textarea.value.trim();
+
+            if (mirror) mirror.textContent = textarea.value;
+            if (wrapper) {
+                if (text.length > 0) {
+                    wrapper.classList.add('has-note');
+                    wrapper.classList.remove('empty-note');
+                } else {
+                    wrapper.classList.remove('has-note');
+                    wrapper.classList.add('empty-note');
+                }
+            }
+        }
+
+        function updateNotesSummary() {
+            const textareas = document.querySelectorAll('.obs-textarea');
+            let filled = 0;
+            textareas.forEach(ta => {
+                if (ta.value.trim().length > 0) filled++;
+            });
+            const el = document.getElementById('notesSummary');
+            if (el) {
+                el.textContent = `Salvo automaticamente (${filled}/${textareas.length} observações · ${strokes.length} marcações)`;
+            }
+        }
+
+        function initPersistentFields() {
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                const saved = loadValue(ta.id);
+                if (saved) ta.value = saved;
+                syncNoteMirror(ta);
+
+                ta.addEventListener('input', () => {
+                    saveValue(ta.id, ta.value);
+                    syncNoteMirror(ta);
+                    updateNotesSummary();
+                    syncSvgSize();
+
+                    const badge = document.getElementById('badge_' + ta.id);
+                    if (badge) {
+                        badge.classList.add('visible');
+                        clearTimeout(saveTimers[ta.id]);
+                        saveTimers[ta.id] = setTimeout(() => {
+                            badge.classList.remove('visible');
+                        }, 1800);
+                    }
+                });
+            });
+
+            loadStrokes();
+            updateNotesSummary();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('statusToast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function printWithNotes() {
+            closePenDock();
+            document.querySelectorAll('.obs-textarea').forEach(syncNoteMirror);
+            syncSvgSize();
+            window.print();
+        }
+
+        function exportNotesTxt() {
+            const lines = [];
+            lines.push('=====================================================');
+            lines.push('MÉTODO IPA - MINHAS ANOTAÇÕES DA AULA 44');
+            lines.push('Tema: Expressões Idiomáticas Essenciais para o Dia a Dia');
+            lines.push('=====================================================\n');
+
+            let hasAny = false;
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                const val = ta.value.trim();
+                if (val) {
+                    hasAny = true;
+                    const secName = ta.getAttribute('data-section-name') || ta.id;
+                    lines.push(`--- ${secName} ---`);
+                    lines.push(val + '\n');
+                }
+            });
+
+            if (!hasAny) {
+                showToast('Você ainda não escreveu nenhuma observação para exportar.');
+                return;
+            }
+
+            const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'minhas_observacoes_aula44.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('✅ Arquivo "minhas_observacoes_aula44.txt" baixado com sucesso!');
+        }
+
+        function showClearConfirm() {
+            document.getElementById('clearConfirmBox').classList.add('show');
+        }
+        function hideClearConfirm() {
+            document.getElementById('clearConfirmBox').classList.remove('show');
+        }
+
+        function confirmClearAll() {
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                ta.value = '';
+                deleteValue(ta.id);
+                syncNoteMirror(ta);
+            });
+            strokes = [];
+            renderAllStrokes();
+            saveStrokes();
+            updateNotesSummary();
+            hideClearConfirm();
+            showToast('🗑️ Todas as observações e marcações da Aula 44 foram limpas.');
+        }
+
+        // =========================================================================
+        // 5. QUIZ INTERATIVO
+        // =========================================================================
+        function checkQuiz(button, isCorrect, qId, explanation) {
+            const parent = button.parentElement;
+            const buttons = parent.querySelectorAll('.quiz-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            const feedback = document.getElementById('feedback-' + qId);
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedback.innerHTML = '✅ ' + explanation;
+                feedback.style.background = '#dcfce7';
+                feedback.style.color = '#14532d';
+            } else {
+                button.classList.add('incorrect');
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('onclick').includes('true')) {
+                        btn.classList.add('correct');
+                    }
+                });
+                feedback.innerHTML = '❌ ' + explanation;
+                feedback.style.background = '#fee2e2';
+                feedback.style.color = '#7f1d1d';
+            }
+            syncSvgSize();
+        }
+
+        // =========================================================================
+        // 6. SINTETIZADOR DE VOZ NATIVO (INDIVIDUAL, POR PAR E DIÁLOGO COMPLETO)
+        // =========================================================================
+        let voices = [];
+        let isStoryPlaying = false;
+        let activePairIdx = null;
+        let activeSeqToken = 0;
+
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                voices = window.speechSynthesis.getVoices();
+            }
+        }
+        loadVoices();
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
             window.speechSynthesis.onvoiceschanged = loadVoices;
         }
 
-        function playAudio(text) {
+        function getBestVoice() {
+            if (voices.length === 0) loadVoices();
+            return voices.find(v => /^en(-|_)/i.test(v.lang) && /Google|Premium|Samantha|Microsoft|Natural/i.test(v.name))
+                || voices.find(v => v.lang === 'en-US' && !v.localService)
+                || voices.find(v => v.lang === 'en-US')
+                || voices.find(v => v.lang.startsWith('en'));
+        }
+
+        function stopAllPlayback() {
+            activeSeqToken++;
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
-
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US'; // Define idioma base
-                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
-
-                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
-
-                // Estratégia de seleção de voz para evitar "sotaque do sistema"
-                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
-                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
-                // 3. Tenta qualquer voz 'en-US'
-                // 4. Tenta qualquer voz que comece com 'en'
-                
-                let targetVoice = voices.find(voice => 
-                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
-                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
-                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
-                );
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
-                }
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang === 'en-US');
-                }
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
-                }
-
-                if (targetVoice) {
-                    utterance.voice = targetVoice;
-                    // Força o idioma da voz encontrada para garantir
-                    utterance.lang = targetVoice.lang; 
-                }
-
-                window.speechSynthesis.speak(utterance);
-            } else {
-                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
             }
+            if (activePairIdx !== null) {
+                const oldBtn = document.getElementById(`pairBtn_${activePairIdx}`);
+                if (oldBtn) {
+                    oldBtn.textContent = '▶ Ouvir Diálogo';
+                    oldBtn.classList.remove('playing');
+                }
+                activePairIdx = null;
+            }
+            isStoryPlaying = false;
+            const sBtn = document.getElementById('storyAudioBtn');
+            if (sBtn) {
+                sBtn.textContent = '🔊 Ouvir Diálogo Completo';
+                sBtn.classList.remove('stop');
+            }
+        }
+
+        function makeUtterance(text, pitch = 1) {
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 0.85;
+            u.pitch = pitch;
+            const target = getBestVoice();
+            if (target) {
+                u.voice = target;
+                u.lang = target.lang;
+            } else {
+                u.lang = 'en-US';
+            }
+            return u;
+        }
+
+        function playAudio(text, pitch = 1) {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            stopAllPlayback();
+            window.speechSynthesis.speak(makeUtterance(text, pitch));
+        }
+
+        function playIdiomPhrase(idx) {
+            const item = idiomsData[idx];
+            if (item) playAudio(item.idiom, 1);
+        }
+
+        function playIdiomExample(idx) {
+            const item = idiomsData[idx];
+            if (item) playAudio(stripHtml(item.exHtml), 1);
+        }
+
+        function playSingleMiniLine(idx, part) {
+            const d = miniDialogues[idx];
+            if (!d) return;
+            const text = stripHtml(d[part].html);
+            const pitch = part === 'a' ? 0.94 : 1.07;
+            playAudio(text, pitch);
+        }
+
+        function playDialoguePair(idx) {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            if (activePairIdx === idx) {
+                stopAllPlayback();
+                return;
+            }
+
+            stopAllPlayback();
+            const d = miniDialogues[idx];
+            if (!d) return;
+
+            const myToken = activeSeqToken;
+            activePairIdx = idx;
+            const btn = document.getElementById(`pairBtn_${idx}`);
+            if (btn) {
+                btn.textContent = '⏹ Parar';
+                btn.classList.add('playing');
+            }
+
+            const u1 = makeUtterance(stripHtml(d.a.html), 0.94);
+            const u2 = makeUtterance(stripHtml(d.b.html), 1.08);
+
+            u1.onend = () => {
+                if (myToken !== activeSeqToken) return;
+                setTimeout(() => {
+                    if (myToken !== activeSeqToken) return;
+                    window.speechSynthesis.speak(u2);
+                }, 400);
+            };
+            u2.onend = () => {
+                if (myToken === activeSeqToken) stopAllPlayback();
+            };
+            u1.onerror = () => {
+                if (myToken === activeSeqToken) stopAllPlayback();
+            };
+            u2.onerror = () => {
+                if (myToken === activeSeqToken) stopAllPlayback();
+            };
+
+            window.speechSynthesis.speak(u1);
+        }
+
+        function playStorySingleLine(idx) {
+            const item = extraStoryLines[idx];
+            if (!item) return;
+            playAudio(stripHtml(item.html), item.pitch || 1);
+        }
+
+        function toggleStoryAudio() {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            if (isStoryPlaying) {
+                stopAllPlayback();
+                return;
+            }
+
+            stopAllPlayback();
+            const myToken = activeSeqToken;
+            isStoryPlaying = true;
+            const btn = document.getElementById('storyAudioBtn');
+            btn.textContent = '⏹ Parar Leitura do Diálogo';
+            btn.classList.add('stop');
+
+            let i = 0;
+
+            function speakNextTurn() {
+                if (myToken !== activeSeqToken || i >= extraStoryLines.length) {
+                    if (myToken === activeSeqToken) stopAllPlayback();
+                    return;
+                }
+                const t = extraStoryLines[i];
+                const u = makeUtterance(stripHtml(t.html), t.pitch || 1);
+                u.onend = () => {
+                    if (myToken !== activeSeqToken) return;
+                    i++;
+                    setTimeout(speakNextTurn, 420);
+                };
+                u.onerror = () => {
+                    if (myToken === activeSeqToken) stopAllPlayback();
+                };
+                window.speechSynthesis.speak(u);
+            }
+
+            speakNextTurn();
+        }
+
+        // INICIALIZAÇÃO E MONITORAMENTO DE TAMANHO DO LIVRO PARA A CAMADA SVG
+        renderIdiomsTable();
+        renderMiniDialogues();
+        renderExtraStory();
+        initPersistentFields();
+        syncSvgSize();
+
+        window.addEventListener('resize', syncSvgSize);
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(() => syncSvgSize());
+            ro.observe(lessonBook);
         }
     </script>
 </body>
